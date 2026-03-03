@@ -1,0 +1,8 @@
+#wrong file
+main.cpp
+vertex.cpp
+
+#execute file
+*.out
+*.exe
+*.o

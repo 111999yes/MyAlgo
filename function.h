@@ -1,0 +1,113 @@
+#pragma once
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <functional>
+#include <algorithm>
+
+#include "edge.h"
+#include "turnVertex.h"
+#include "type.h"
+
+Facing IntToFacing(int _input){
+    if(_input == 0) return Facing::NORTH;
+    if(_input == 1) return Facing::EAST;
+    if(_input == 2) return Facing::SOUTH;
+    return Facing::WEST;
+}
+
+int GetVertexRealIdx(int originalIdx, Facing facing){
+    return (4 * originalIdx + int(facing));
+}
+
+void InitVertexIndexAndTurnCost(std::vector<Vertex>& graph, int numberOfVertex){
+    for(int originalIdx = 0; originalIdx < numberOfVertex; ++originalIdx){
+        int baseIdx = 4 * originalIdx;
+        for(int dir = 0; dir < 4; ++dir){
+            int vertexRealIdx = baseIdx + dir;
+            graph[vertexRealIdx].originalIdx = originalIdx;
+            graph[vertexRealIdx].vertexRealIdx = vertexRealIdx;
+            graph[vertexRealIdx].direction = dir;
+            
+            graph[vertexRealIdx].AppendEdge(Edge(Constant::Right_Turn_Cost, baseIdx + ((dir + 1) % 4)));
+            graph[vertexRealIdx].AppendEdge(Edge(Constant::Left_Turn_Cost, baseIdx + ((dir + 3) % 4)));
+            graph[vertexRealIdx].AppendEdge(Edge(Constant::Back_Turn_Cost, baseIdx + ((dir + 2) % 4)));
+        }
+    }
+}
+
+
+//dir 表示車子在這個點上面朝向的方位
+//0:北 1:東 2:南 3:西
+/*
+
+            |      |
+            |      |
+            |      |
+            |      |
+            |      |
+            |  A0  |
+-------------      -------------
+           A3      A1
+-------------      -------------
+            |  A2  |
+            |      |
+            |      |
+            |      |
+            |      |
+            |      |
+
+*/
+
+void dijkstra(const std::vector<Vertex>& graph, std::vector<double>& distance, std::vector<std::vector<int>>& lastPoint, int startRealIdx){
+    int totalVertex = graph.size();
+    distance.assign(totalVertex, INF);
+    lastPoint.assign(totalVertex, std::vector<int>({}));
+
+    std::priority_queue<std::pair<int, int>, std::vector<std::pair<int, int>>, std::greater<std::pair<int, int>>> pq;
+
+    distance[startRealIdx] = 0;
+    pq.push({0, startRealIdx});
+
+    while(!pq.empty()){
+        int dis = pq.top().first;
+        int curVertexRealIdx = pq.top().second;
+        pq.pop();
+
+        if(dis > distance[curVertexRealIdx]) continue;
+
+        for(const auto& edge : graph[curVertexRealIdx].adjacentEdge){
+            double weight = edge.weight;
+            int terminal = edge.terminal;
+            if(distance[curVertexRealIdx] + weight < distance[terminal]){
+                distance[terminal] = distance[curVertexRealIdx] + weight;
+                lastPoint[terminal].clear();
+                lastPoint[terminal].push_back(curVertexRealIdx);
+                pq.push({distance[terminal], terminal});
+            }
+            else if(distance[curVertexRealIdx] + weight == distance[terminal]){
+                lastPoint[terminal].push_back(curVertexRealIdx);
+            }
+        }    
+    }
+
+}
+
+void FindAllRoute(const std::vector<std::vector<int>>& lastPoint, int curVertexRealIdx, int startVertexRealIdx, std::vector<std::vector<int>>& allPath, std::vector<int>& tempPath){
+    if(tempPath.empty()) tempPath.push_back(curVertexRealIdx);
+    if(curVertexRealIdx == startVertexRealIdx){
+        allPath.push_back(tempPath);
+        return;
+    }
+    for(int prevPoint : lastPoint[curVertexRealIdx]){
+        tempPath.push_back(prevPoint);
+        FindAllRoute(lastPoint, prevPoint, startVertexRealIdx, allPath, tempPath);
+        tempPath.pop_back();
+    }
+}
+
+void ReverseRoute(std::vector<std::vector<int>>& allPath){
+    for(auto& route : allPath){
+        reverse(route.begin(), route.end());
+    }
+}
