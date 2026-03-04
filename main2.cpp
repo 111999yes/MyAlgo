@@ -13,7 +13,8 @@ int main(){
     vector<Vertex> graph(4 * numberOfVertex);
     InitVertexIndexAndTurnCost(graph, numberOfVertex);
     for(int i = 0; i < numberOfEdge; ++i){
-        int start, end, weight, direction;
+        int start, end, direction;
+        double weight;
         cin >> start >> end >> weight >> direction;
         Facing facing = IntToFacing(direction);
         int startRealIdx = GetVertexRealIdx(start, facing);
@@ -29,7 +30,7 @@ int main(){
 
     int startPoint, initDir, endPoint;
     if(!(cin >> startPoint >> initDir >> endPoint)){
-        cout << "Invalid input format!";
+        cout << "Invalid input format!\n";
         return 0;
     }
 
