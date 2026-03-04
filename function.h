@@ -64,7 +64,7 @@ void dijkstra(const std::vector<Vertex>& graph, std::vector<double>& distance, s
     distance.assign(totalVertex, INF);
     lastPoint.assign(totalVertex, std::vector<int>({}));
 
-    std::priority_queue<std::pair<int, int>, std::vector<std::pair<int, int>>, std::greater<std::pair<int, int>>> pq;
+    std::priority_queue<std::pair<double, int>, std::vector<std::pair<double, int>>, std::greater<std::pair<double, int>>> pq;
 
     distance[startRealIdx] = 0;
     pq.push({0, startRealIdx});
