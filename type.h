@@ -17,5 +17,39 @@ enum class Facing{
     NORTH = 0,
     EAST = 1,
     SOUTH = 2,
-    WEST = 3
+    WEST = 3,
+    UNDEFINED
 };
+
+std::string Upper(const std::string& s){
+    std::string temp = s;
+    for(char& c : temp){
+        if(c >= 'a' && c <= 'z'){
+            c = c - 'a' + 'A';
+        }
+    }
+    return temp;
+}
+
+Facing IntToFacing(int _input){
+    if(_input == 0) return Facing::NORTH;
+    if(_input == 1) return Facing::EAST;
+    if(_input == 2) return Facing::SOUTH;
+    return Facing::WEST;
+}
+
+std::string FacingToString(const Facing& facing){
+    if(facing == Facing::NORTH) return "north";
+    if(facing == Facing::EAST) return "east";
+    if(facing == Facing::SOUTH) return "south";
+    return "west";
+}
+
+Facing StringToFacing(const std::string& s){
+    std::string temp = Upper(s);
+    if(temp == "NORTH") return Facing::NORTH;
+    if(temp == "EAST") return Facing::EAST;
+    if(temp == "SOUTH") return Facing::SOUTH;
+    if(temp == "WEST") return Facing::WEST;
+    return Facing::UNDEFINED;
+}

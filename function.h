@@ -9,12 +9,6 @@
 #include "turnVertex.h"
 #include "type.h"
 
-Facing IntToFacing(int _input){
-    if(_input == 0) return Facing::NORTH;
-    if(_input == 1) return Facing::EAST;
-    if(_input == 2) return Facing::SOUTH;
-    return Facing::WEST;
-}
 
 int GetVertexRealIdx(int originalIdx, Facing facing){
     return (4 * originalIdx + int(facing));
