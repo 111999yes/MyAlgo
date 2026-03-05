@@ -8,7 +8,7 @@
 
 #include "type.h"
 #include "edge.h"
-#include "turnVertex.h"
+#include "vertex.h"
 #include "function.h"
 
 

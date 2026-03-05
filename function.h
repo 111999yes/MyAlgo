@@ -6,7 +6,7 @@
 #include <algorithm>
 
 #include "edge.h"
-#include "turnVertex.h"
+#include "vertex.h"
 #include "type.h"
 
 
