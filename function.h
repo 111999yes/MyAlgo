@@ -9,6 +9,29 @@
 #include "vertex.h"
 #include "type.h"
 
+void ParametersInput(std::vector<Vertex>& graph, const Parameters& parameters){
+    int start = parameters.start;
+    int end = parameters.end;
+    double weight = parameters.weight;
+    Facing facing = IntToFacing(parameters.direction);
+
+    int startRealIdx = GetVertexRealIdx(start, facing);
+    int endRealIdx = GetVertexRealIdx(end, facing);
+    graph[startRealIdx].AppendEdge(Edge(weight, endRealIdx));
+    int OPS_startRealIdx = GetVertexRealIdx(start, (Facing)(((int)facing + 2) % 4));
+    int OPS_endRealIdx = GetVertexRealIdx(end, (Facing)(((int)facing + 2) % 4));
+    graph[OPS_endRealIdx].AppendEdge(Edge(weight, OPS_startRealIdx));
+}
+
+void ParametersInput(std::vector<Vertex>& graph, int start, int end, double weight, Facing facing){
+    int startRealIdx = GetVertexRealIdx(start, facing);
+    int endRealIdx = GetVertexRealIdx(end, facing);
+    graph[startRealIdx].AppendEdge(Edge(weight, endRealIdx));
+    int OPS_startRealIdx = GetVertexRealIdx(start, (Facing)(((int)facing + 2) % 4));
+    int OPS_endRealIdx = GetVertexRealIdx(end, (Facing)(((int)facing + 2) % 4));
+    graph[OPS_endRealIdx].AppendEdge(Edge(weight, OPS_startRealIdx));
+}
+
 
 int GetVertexRealIdx(int originalIdx, Facing facing){
     return (4 * originalIdx + int(facing));

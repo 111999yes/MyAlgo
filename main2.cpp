@@ -2,7 +2,7 @@
 using namespace std;
 
 #include "edge.h"
-#include "turnVertex.h"
+#include "vertex.h"
 #include "function.h"
 #include "type.h"
 
@@ -17,12 +17,13 @@ int main(){
         double weight;
         cin >> start >> end >> weight >> direction;
         Facing facing = IntToFacing(direction);
-        int startRealIdx = GetVertexRealIdx(start, facing);
-        int endRealIdx = GetVertexRealIdx(end, facing);
-        graph[startRealIdx].AppendEdge(Edge(weight, endRealIdx));
-        int OPS_startRealIdx = GetVertexRealIdx(start, (Facing)(((int)facing + 2) % 4));
-        int OPS_endRealIdx = GetVertexRealIdx(end, (Facing)(((int)facing + 2) % 4));
-        graph[OPS_endRealIdx].AppendEdge(Edge(weight, OPS_startRealIdx));
+        ParametersInput(graph, start, end, weight, facing);
+        // int startRealIdx = GetVertexRealIdx(start, facing);
+        // int endRealIdx = GetVertexRealIdx(end, facing);
+        // graph[startRealIdx].AppendEdge(Edge(weight, endRealIdx));
+        // int OPS_startRealIdx = GetVertexRealIdx(start, (Facing)(((int)facing + 2) % 4));
+        // int OPS_endRealIdx = GetVertexRealIdx(end, (Facing)(((int)facing + 2) % 4));
+        // graph[OPS_endRealIdx].AppendEdge(Edge(weight, OPS_startRealIdx));
     }
 
     vector<double> distance;
