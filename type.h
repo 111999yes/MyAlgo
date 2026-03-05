@@ -37,7 +37,13 @@ std::string Upper(const std::string& s){
     }
     return temp;
 }
-
+std::string NoSpace(const std::string& s) {
+    std::string clean;
+    for(const char& c : s) {
+        if(c != ' ') clean += c; 
+    }
+    return clean;
+}
 Facing IntToFacing(int _input){
     if(_input == 0) return Facing::NORTH;
     if(_input == 1) return Facing::EAST;
@@ -53,10 +59,11 @@ std::string FacingToString(const Facing& facing){
 }
 
 Facing StringToFacing(const std::string& s){
-    std::string temp = Upper(s);
-    if(temp == "NORTH") return Facing::NORTH;
-    if(temp == "EAST") return Facing::EAST;
-    if(temp == "SOUTH") return Facing::SOUTH;
-    if(temp == "WEST") return Facing::WEST;
+    std::string temp = NoSpace(Upper(s));   //or parser cannot deal with spaces
+    if(temp == "NORTH" || temp == "N") return Facing::NORTH;
+    if(temp == "EAST" || temp == "E") return Facing::EAST;
+    if(temp == "SOUTH" || temp == "S") return Facing::SOUTH;
+    if(temp == "WEST" || temp == "W") return Facing::WEST;
     return Facing::UNDEFINED;
 }
+

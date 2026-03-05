@@ -9,6 +9,10 @@
 #include "vertex.h"
 #include "type.h"
 
+int GetVertexRealIdx(int originalIdx, Facing facing){
+    return (4 * originalIdx + int(facing));
+}
+
 void ParametersInput(std::vector<Vertex>& graph, const Parameters& parameters){
     int start = parameters.start;
     int end = parameters.end;
@@ -35,9 +39,6 @@ void ParametersInput(std::vector<Vertex>& graph, int start, int end, double weig
 }
 
 
-int GetVertexRealIdx(int originalIdx, Facing facing){
-    return (4 * originalIdx + int(facing));
-}
 
 void InitVertexIndexAndTurnCost(std::vector<Vertex>& graph, int numberOfVertex){
     for(int originalIdx = 0; originalIdx < numberOfVertex; ++originalIdx){

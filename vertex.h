@@ -1,9 +1,8 @@
 #pragma once
 #include <vector>
-
+#include <iomanip>
 #include "edge.h"
 #include "type.h"
-
 class Vertex{
 public:
 
@@ -22,5 +21,15 @@ public:
     void AppendEdge(const Edge& edge){
         adjacentEdge.push_back(edge);
     }
-    
+
+    friend std::ostream& operator<<(std::ostream& os, Vertex& vertex) {
+        os << "Vertex {" << "\n";
+        os << std::left << "[" << std::setw(9) << "oriIdx" << std::setw(9) << "dir" << std::setw(9) << "RealIdx" << "]" << std::endl;
+        os << "[" << std::setw(9) << vertex.originalIdx << std::setw(9) << vertex.direction << std::setw(9) << vertex.vertexRealIdx << "]" << std::endl;
+        for(auto it = vertex.adjacentEdge.begin(); it != vertex.adjacentEdge.end(); ++it) {
+            os << (*it) << (((it+1) == vertex.adjacentEdge.end()) ? " end\n" : " ,\n");
+        }
+        os << "}\n";
+        return os;
+    }
 };
