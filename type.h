@@ -21,6 +21,13 @@ enum class Facing{
     UNDEFINED
 };
 
+struct Parameters{
+    int start;
+    int end;
+    double weight;
+    int direction;
+};
+
 std::string Upper(const std::string& s){
     std::string temp = s;
     for(char& c : temp){

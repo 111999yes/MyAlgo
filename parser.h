@@ -11,39 +11,39 @@
 #include "turnVertex.h"
 #include "function.h"
 
-struct EdgeParserResult{
-    int startPoint;
-    std::vector<Edge> adjacentEdges;
-};
 
-void ParseSingleEdge(EdgeParserResult& result, const std::string& singleEdge){
+Parameters ParseSingleEdge(const std::string& singleEdge, int startPointOriIdx){
+    Parameters result;
     std::stringstream ss(singleEdge);
     std::string token;
 
-    Edge edge;
+    result.start = startPointOriIdx;
+
     std::getline(ss, token, ',');
-    int endPointOriIdx = std::stoi(token);
+    result.end = std::stoi(token);
+
     std::getline(ss, token, ',');
-    edge.weight = std::stod(token);
+    result.weight = std::stod(token);
+
     std::getline(ss, token, ',');
     Facing direction = StringToFacing(token);
     if(direction == Facing::UNDEFINED){
         std::cout << "Invalid input format: " << token << "\n";
         exit(0);
     }
-    int endRealIdx = GetVertexRealIdx(endPointOriIdx, direction);
-    edge.terminal = endRealIdx;
-    result.adjacentEdges.push_back(edge);
+    result.direction = static_cast<int>(direction);
+
+    return result;
 }
 
-EdgeParserResult ParseEdgeInput(const std::string& input){
-    EdgeParserResult result;
+std::vector<Parameters> ParseEdgeInput(const std::string& input){
+    std::vector<Parameters> result;
     std::size_t idx = input.find(":");
     if(idx == std::string::npos){
         std::cout << "Invalid input format: " << input << "\n";
         exit(0);
     }
-    result.startPoint = std::stoi(input.substr(0, idx));
+    int startPointOriIdx = std::stoi(input.substr(0, idx));
     std::size_t start = idx + 1;
     while(true){
         std::size_t startIdx = input.find("(", start);
@@ -52,7 +52,7 @@ EdgeParserResult ParseEdgeInput(const std::string& input){
         std::size_t endIdx = input.find(")", startIdx);
         if(endIdx == std::string::npos)
             break;
-        ParseSingleEdge(result, input.substr(startIdx + 1, endIdx - startIdx - 1));
+        result.push_back(ParseSingleEdge(input.substr(startIdx + 1, endIdx - startIdx - 1), startPointOriIdx));
         start = endIdx + 1;
     }
     return result;
