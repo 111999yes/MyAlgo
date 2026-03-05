@@ -26,7 +26,15 @@ int main(){
     int startPoint, initDir, endPoint;
     if(!(cin >> startPoint >> initDir >> endPoint)){
         cout << "Invalid input format!\n";
-        return 0;
+        exit(0);
+    }
+    if(startPoint >= numberOfVertex || startPoint < 0 || endPoint >= numberOfVertex || endPoint < 0){
+        cout << "Invalid start or end point index\n";
+        exit(0);
+    }
+    if(initDir < 0 || initDir > 3){
+        cout << "Invalid initial direction\n";
+        exit(0);
     }
 
     int startVertexRealIdx = GetVertexRealIdx(startPoint, static_cast<Facing>(initDir));
