@@ -12,6 +12,7 @@
 void ParametersInput(std::vector<Vertex>& graph, const Parameters& parameters){
     int start = parameters.start;
     int end = parameters.end;
+    if(start >= end) return;
     double weight = parameters.weight;
     Facing facing = IntToFacing(parameters.direction);
 
@@ -24,6 +25,7 @@ void ParametersInput(std::vector<Vertex>& graph, const Parameters& parameters){
 }
 
 void ParametersInput(std::vector<Vertex>& graph, int start, int end, double weight, Facing facing){
+    if(start >= end) return;
     int startRealIdx = GetVertexRealIdx(start, facing);
     int endRealIdx = GetVertexRealIdx(end, facing);
     graph[startRealIdx].AppendEdge(Edge(weight, endRealIdx));
@@ -87,7 +89,7 @@ void dijkstra(const std::vector<Vertex>& graph, std::vector<double>& distance, s
     pq.push({0, startRealIdx});
 
     while(!pq.empty()){
-        int dis = pq.top().first;
+        double dis = pq.top().first;
         int curVertexRealIdx = pq.top().second;
         pq.pop();
 
