@@ -55,11 +55,11 @@ for vertex in Vertexs:
 
 center_x = [0 for _ in range(len(Vertexs))]
 center_y = [0 for _ in range(len(Vertexs))]
-delta = 1
 
 G = nx.DiGraph()
 pos = {}
-GROUP_SPACING = 5
+GROUP_SPACING = 10
+delta = 3
 
 for vertex in Vertexs:
     OriIdx = vertex[0]
@@ -102,7 +102,6 @@ nx.draw_networkx_nodes(G, pos, node_size=400, node_color='lightblue')
 # 畫出標籤 (節點名稱)
 nx.draw_networkx_labels(G, pos, font_size=8)
 # 畫出邊 (箭頭)
-nx.draw_networkx_edges(G, pos, arrowstyle='->', arrowsize=15, edge_color='gray', connectionstyle='arc3,rad=0.1')
 # 畫出權重
 inter_edges = []
 intra_edges = []
@@ -115,13 +114,16 @@ for u, v in G.edges():
 intra_labels = {(u, v): d['weight'] for u, v, d in G.edges(data=True) if (u, v) in intra_edges}
 inter_labels = {(u, v): d['weight'] for u, v, d in G.edges(data=True) if (u, v) in inter_edges}
 
+nx.draw_networkx_edges(G, pos, edgelist=intra_edges, arrowstyle='->', arrowsize=10, edge_color='gray', connectionstyle='arc3,rad=0')
+nx.draw_networkx_edges(G, pos, edgelist=inter_edges, arrowstyle='->', arrowsize=10, edge_color='black', connectionstyle='arc3,rad=0.2')
+
 nx.draw_networkx_edge_labels(
     G, pos, 
     edge_labels=intra_labels, 
     label_pos=0.5, 
     rotate=False, 
     font_size=8,
-    bbox=dict(facecolor='white', edgecolor='none', alpha=0.7, pad=0.5), 
+    bbox=dict(facecolor='white', edgecolor='none', alpha=0.5, pad=0.2), 
     horizontalalignment='center',
     verticalalignment='center'
 )
@@ -132,7 +134,7 @@ nx.draw_networkx_edge_labels(
     label_pos=0.2975, 
     rotate=False, 
     font_size=8,
-    bbox=dict(facecolor='white', edgecolor='none', alpha=0.7, pad=0.5), 
+    bbox=dict(facecolor='white', edgecolor='none', alpha=0.5, pad=0.2), 
     horizontalalignment='center',
     verticalalignment='center'
 )

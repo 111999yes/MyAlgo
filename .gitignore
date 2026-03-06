@@ -2,8 +2,10 @@
 *.out
 *.exe
 *.o
+
 #test file
 test.cpp
+*.txt
 
 #TODO file
 TODO.txt
