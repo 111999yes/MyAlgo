@@ -5,21 +5,23 @@
 #include "vertex.h"
 #include <iomanip>
 
-void printEdge(Edge& edge) {
-    std::cout << "Edge [";
-    std::cout << "weight : " << std::setw(3) << edge.weight;
-    std::cout << ", terminal : " <<  std::setw(3) << edge.terminal << "]";
+std::ostream& operator<<(std::ostream& os, Edge edge) {
+    os << "Edge [";
+    os << "weight : " << std::setw(3) << edge.weight;
+    os << ", terminal : " <<  std::setw(3) << edge.terminal << "]";
+    return os;
 }
 
-void printVertex(Vertex& vertex) {
-    std::cout << "Vertex {" << "\n";
-    std::cout << std::left << "[" << std::setw(9) << "oriIdx" << std::setw(9) << "dir" << std::setw(9) << "RealIdx" << "]" << std::endl;
-    std::cout << "[" << std::setw(9) << vertex.originalIdx << std::setw(9) << vertex.direction << std::setw(9) << vertex.vertexRealIdx << "]" << std::endl;
+std::ostream& operator<<(std::ostream& os, Vertex& vertex) {
+    os << "Vertex {" << "\n";
+    os << "OriIdx: " << vertex.originalIdx << ",dir: " << vertex.direction << ",RealIdx: " << vertex.vertexRealIdx << std::endl;
     for(auto it = vertex.adjacentEdge.begin(); it != vertex.adjacentEdge.end(); ++it) {
-        std::cout << (*it) << (((it+1) == vertex.adjacentEdge.end()) ? " end\n" : " ,\n");
+        os << (*it) << (((it+1) == vertex.adjacentEdge.end()) ? " end\n" : " ,\n");
     }
-    std::cout << "}\n";
+    os << "}\n";
+    return os;
 }
+
 
 template <typename T>
 void printVector_in_Graph(std::vector<T>& v) {
