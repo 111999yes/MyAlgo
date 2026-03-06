@@ -36,7 +36,7 @@ int main(){
     };
 
     //print Graph
-    //printVector_in_Graph(graph);
+    printVector_in_Graph(graph);
 
     vector<double> distance;
     vector<vector<int>> lastPoint;

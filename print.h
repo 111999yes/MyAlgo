@@ -23,8 +23,10 @@ void printVertex(Vertex& vertex) {
 
 template <typename T>
 void printVector_in_Graph(std::vector<T>& v) {
+    std::cout << "Graph start" << std::endl;
     for(auto it = v.begin(); it != v.end(); ++it) {
-        std::cout << (*it) << (((it+1) == v.end()) ? "\n" : "");
+        std::cout << (*it);
     }
+    std::cout << "Graph end" << std::endl;
 
 }
