@@ -30,7 +30,9 @@ int main(){
         string input;
         cin >> input;
         pair<int, int> indexAndScore = ParseScoreInput(input);
-        
+        for(int dir = 0; dir < 4; ++dir){
+            graph[indexAndScore.first * 4 + dir].SetupScore(indexAndScore.second);
+        }
     }
 
 //================find a single route part================
