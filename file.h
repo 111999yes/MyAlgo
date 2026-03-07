@@ -27,13 +27,16 @@ void ReadFile(int& numberOfVertex,int& numberOfEdge, int& numberOfTreasure, std:
 
     inputFile.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     std::string inputLine;
-    int lines = 0;
     while(std::getline(inputFile, inputLine)){
+        if(inputLine == "##Treasure") break;
         std::vector<Parameters> lineResult = ParseEdgeInput(inputLine);
         for(auto& parameter : lineResult){
             ParametersInput(graph, parameter);
         }
-        ++lines;
+    }
+    while(std::getline(inputFile, inputLine)){
+        std::pair<int, int> indexAndScore = ParseScoreInput(inputLine);
+        TreasureInput(indexAndScore, graph);
     }
 
     inputFile.close();

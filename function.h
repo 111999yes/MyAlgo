@@ -38,7 +38,11 @@ void ParametersInput(std::vector<Vertex>& graph, int start, int end, double weig
     graph[OPS_endRealIdx].AppendEdge(Edge(weight, OPS_startRealIdx));
 }
 
-
+void TreasureInput(const std::pair<int, int>& indexAndScore, std::vector<Vertex>& graph){
+    for(int dir = 0; dir < 4; ++dir){
+        graph[indexAndScore.first * 4 + dir].SetupScore(indexAndScore.second);
+    }
+}
 
 void InitVertexIndexAndTurnCost(std::vector<Vertex>& graph, int numberOfVertex){
     for(int originalIdx = 0; originalIdx < numberOfVertex; ++originalIdx){

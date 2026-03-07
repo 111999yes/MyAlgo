@@ -19,11 +19,13 @@ int main(){
             break;
         }
         else if(enter == "N" || enter == "n") {
+            cout << "Please enter the number of vertex, edge, and treasure point: ";
             cin >> numberOfVertex >> numberOfEdge >> numberOfTreasure;
 
             graph.resize(4 * numberOfVertex);    
             InitVertexIndexAndTurnCost(graph, numberOfVertex);
 
+            cout << "Please enter the start, end, and the weight of an edge: \n";
             for(int i = 0; i < numberOfEdge; ++i){
                 int start, end, direction;
                 double weight;
@@ -31,21 +33,18 @@ int main(){
                 Facing facing = IntToFacing(direction);
                 ParametersInput(graph, start, end, weight, facing);
             }
+
+            cout << "Please enter the score of the nodes: \n";
+            for(int i = 0; i < numberOfTreasure; ++i){
+                string input;
+                cin >> input;
+                pair<int, int> indexAndScore = ParseScoreInput(input);
+                TreasureInput(indexAndScore, graph);
+            }
             break;
         }
         else{
             cout << "Invalid input, please retry: ";
-        }
-    }
-
-    cout << "Please input nodes' scores: \n";
-
-    for(int i = 0; i < numberOfTreasure; ++i){
-        string input;
-        cin >> input;
-        pair<int, int> indexAndScore = ParseScoreInput(input);
-        for(int dir = 0; dir < 4; ++dir){
-            graph[indexAndScore.first * 4 + dir].SetupScore(indexAndScore.second);
         }
     }
 
