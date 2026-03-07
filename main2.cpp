@@ -5,24 +5,35 @@ using namespace std;
 #include "vertex.h"
 #include "function.h"
 #include "type.h"
-#include "parser.h"
+#include "file.h"
+#include "print.h"
 
 int main(){
-
-//=================input part=================
-
-    int numberOfVertex, numberOfEdge, numberOfTreasure;
-    cin >> numberOfVertex >> numberOfEdge;
-
-    vector<Vertex> graph(4 * numberOfVertex);
-    InitVertexIndexAndTurnCost(graph, numberOfVertex);
-    for(int i = 0; i < numberOfEdge; ++i){
-        int start, end, direction;
-        double weight;
-        cin >> start >> end >> weight >> direction;
-        Facing facing = IntToFacing(direction);
-        ParametersInput(graph, start, end, weight, facing);
-    }
+    int numberOfVertex = 0, numberOfEdge = 0, numberOfTreasure = 0;
+    vector<Vertex> graph;
+    
+    cout << "read file (press R) / enter input (press E)" << endl;
+    string enter;
+    while(cin >> enter) {
+        if(enter == "R" || enter == "r") {
+            ReadFile(numberOfVertex, numberOfEdge, graph);
+            break;
+        } else if(enter == "E" || enter == "e") {
+            cin >> numberOfVertex >> numberOfEdge >> numberOfTreasure;
+            graph.resize(4*numberOfVertex);    
+            InitVertexIndexAndTurnCost(graph, numberOfVertex);
+            for(int i = 0; i < numberOfEdge; ++i){
+                int start, end, direction;
+                double weight;
+                cin >> start >> end >> weight >> direction;
+                Facing facing = IntToFacing(direction);
+                ParametersInput(graph, start, end, weight, facing);
+            }
+            break;
+        } else {
+            cout << "choose one" << endl;
+        }
+    };
 
     cout << "Input node's score";
 
@@ -38,6 +49,8 @@ int main(){
     vector<double> distance;
     vector<vector<int>> lastPoint;
 
+    cout << "enter \"startPoint\" > \"initial direction\" > \"endPoint\"" << endl;
+    //maybe be let this be a function will make multi-times of algorithm more clear? 
     int startPoint, initDir, endPoint;
     if(!(cin >> startPoint >> initDir >> endPoint)){
         cout << "Invalid input format!\n";
@@ -83,7 +96,7 @@ int main(){
         cout << "最短路徑 #" << i + 1 << ": " << endl;
         for(size_t j = 0; j < allPath[i].size(); ++j) {
             int vIdx = allPath[i][j];
-            cout << "路口 " << vIdx / 4 << " (朝向 " << vIdx % 4 << ")";
+            cout << "路口 " << vIdx / 4 << " (朝向 " << FacingToString(static_cast<Facing>(vIdx%4)) << ")";
             if (j < allPath[i].size() - 1) cout << " -> ";
         }
         cout << " Total cost: " << distance[allPath[i][allPath[i].size() - 1]];

@@ -5,6 +5,13 @@
 
 #test file
 test.cpp
+*.txt
 
 #TODO file
 TODO.txt
+
+#png
+*.png
+
+#environment
+.venv/
