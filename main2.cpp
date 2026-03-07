@@ -5,9 +5,13 @@ using namespace std;
 #include "vertex.h"
 #include "function.h"
 #include "type.h"
+#include "parser.h"
 
 int main(){
-    int numberOfVertex, numberOfEdge;
+
+//=================input part=================
+
+    int numberOfVertex, numberOfEdge, numberOfTreasure;
     cin >> numberOfVertex >> numberOfEdge;
 
     vector<Vertex> graph(4 * numberOfVertex);
@@ -19,6 +23,17 @@ int main(){
         Facing facing = IntToFacing(direction);
         ParametersInput(graph, start, end, weight, facing);
     }
+
+    cout << "Input node's score";
+
+    for(int i = 0; i < numberOfTreasure; ++i){
+        string input;
+        cin >> input;
+        pair<int, int> indexAndScore = ParseScoreInput(input);
+        
+    }
+
+//================find a single route part================
 
     vector<double> distance;
     vector<vector<int>> lastPoint;
@@ -61,6 +76,8 @@ int main(){
     }
 
     ReverseRoute(allPath);
+
+//==============Output part==============
 
     for(size_t i = 0; i < allPath.size(); ++i) {
         cout << "最短路徑 #" << i + 1 << ": " << endl;

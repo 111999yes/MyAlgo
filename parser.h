@@ -57,3 +57,15 @@ std::vector<Parameters> ParseEdgeInput(const std::string& input){
     }
     return result;
 }
+
+std::pair<int, int> ParseScoreInput(const std::string& input){
+    std::pair<int, int> result;
+    std::size_t idx = input.find(':');
+    if(idx == std::string::npos){
+        std::cout << "Invalid input format: " << input << "\n";
+        exit(0);
+    }
+    result.first = std::stoi(input.substr(0, idx));
+    result.second = std::stoi(input.substr(idx + 1));
+    return result;
+}
