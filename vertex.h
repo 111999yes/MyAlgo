@@ -7,20 +7,18 @@
 class Vertex{
 public:
 
-    int originalIdx;//(0~n-1)
-    int direction;//(0~3)
-    int vertexRealIdx;//(0~4n-1)
+    int score;
 
     std::vector<Edge> adjacentEdge;
 
-    Vertex() {};
-    Vertex(int _originalIdx, int _dir) : originalIdx(_originalIdx), direction(_dir) {
-        vertexRealIdx = 4 * originalIdx + direction;
-        adjacentEdge = {};
-    }
+    Vertex() : score(0) {};
 
     void AppendEdge(const Edge& edge){
         adjacentEdge.push_back(edge);
+    }
+
+    void SetupScore(int _score){
+        score = _score;
     }
     
 };
