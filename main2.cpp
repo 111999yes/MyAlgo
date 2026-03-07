@@ -5,33 +5,46 @@ using namespace std;
 #include "vertex.h"
 #include "function.h"
 #include "type.h"
-#include "parser.h"
+#include "file.h"
 
 int main(){
+    int numberOfVertex = 0, numberOfEdge = 0, numberOfTreasure = 0;
+    vector<Vertex> graph;
+    
+    cout << "Do you want to load a file?[Y/N]: " << endl;
+    string enter;
+    while(getline(cin, enter)) {
+        if(enter == "Y" || enter == "y") {
+            ReadFile(numberOfVertex, numberOfEdge, numberOfTreasure, graph);
+            break;
+        }
+        else if(enter == "N" || enter == "n") {
+            cout << "Please enter the number of vertex, edge, and treasure point: ";
+            cin >> numberOfVertex >> numberOfEdge >> numberOfTreasure;
 
-//=================input part=================
+            graph.resize(4 * numberOfVertex);    
+            InitVertexIndexAndTurnCost(graph, numberOfVertex);
 
-    int numberOfVertex, numberOfEdge, numberOfTreasure;
-    cin >> numberOfVertex >> numberOfEdge;
+            cout << "Please enter the start, end, and the weight of an edge: \n";
+            for(int i = 0; i < numberOfEdge; ++i){
+                int start, end, direction;
+                double weight;
+                cin >> start >> end >> weight >> direction;
+                Facing facing = IntToFacing(direction);
+                ParametersInput(graph, start, end, weight, facing);
+            }
 
-    vector<Vertex> graph(4 * numberOfVertex);
-    InitVertexIndexAndTurnCost(graph, numberOfVertex);
-    for(int i = 0; i < numberOfEdge; ++i){
-        int start, end, direction;
-        double weight;
-        cin >> start >> end >> weight >> direction;
-        Facing facing = IntToFacing(direction);
-        ParametersInput(graph, start, end, weight, facing);
-    }
-
-    cout << "Input node's score";
-
-    for(int i = 0; i < numberOfTreasure; ++i){
-        string input;
-        cin >> input;
-        pair<int, int> indexAndScore = ParseScoreInput(input);
-        for(int dir = 0; dir < 4; ++dir){
-            graph[indexAndScore.first * 4 + dir].SetupScore(indexAndScore.second);
+            cout << "Please enter the score of the nodes: \n";
+            for(int i = 0; i < numberOfTreasure; ++i){
+                string input;
+                cin >> input;
+                pair<int, int> indexAndScore = ParseScoreInput(input);
+                TreasureInput(indexAndScore, graph);
+            }
+            break;
+        }
+        else{
+            cout << "Invalid input, please retry: ";
         }
     }
 
@@ -40,6 +53,7 @@ int main(){
     vector<double> distance;
     vector<vector<int>> lastPoint;
 
+    cout << "Please enter \"startPoint\" , \"initial direction\" ,and \"endPoint\"" << endl;
     int startPoint, initDir, endPoint;
     if(!(cin >> startPoint >> initDir >> endPoint)){
         cout << "Invalid input format!\n";
@@ -85,7 +99,7 @@ int main(){
         cout << "最短路徑 #" << i + 1 << ": " << endl;
         for(size_t j = 0; j < allPath[i].size(); ++j) {
             int vIdx = allPath[i][j];
-            cout << "路口 " << vIdx / 4 << " (朝向 " << vIdx % 4 << ")";
+            cout << "路口 " << vIdx / 4 << " (朝向 " << FacingToString(static_cast<Facing>(vIdx%4)) << ")";
             if (j < allPath[i].size() - 1) cout << " -> ";
         }
         cout << " Total cost: " << distance[allPath[i][allPath[i].size() - 1]];

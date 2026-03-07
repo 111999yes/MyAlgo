@@ -1,9 +1,8 @@
 #pragma once
 #include <vector>
-
+#include <iomanip>
 #include "edge.h"
 #include "type.h"
-
 class Vertex{
 public:
 
@@ -17,8 +16,11 @@ public:
         adjacentEdge.push_back(edge);
     }
 
+
     void SetupScore(int _score){
         score = _score;
     }
+    
+    friend std::ostream& operator<<(std::ostream& os, Vertex& vertex);
     
 };
