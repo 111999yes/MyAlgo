@@ -13,14 +13,20 @@ int main(){
     
     cout << "Do you want to load a file?[Y/N]: " << endl;
     string enter;
-    while(getline(cin, enter)) {
-        if(enter == "Y" || enter == "y") {
+    while(cin >> enter) {
+        if(enter == "Y" || enter == "y"){
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             ReadFile(numberOfVertex, numberOfEdge, numberOfTreasure, graph);
             break;
         }
-        else if(enter == "N" || enter == "n") {
+        else if(enter == "N" || enter == "n"){
             cout << "Please enter the number of vertex, edge, and treasure point: ";
-            cin >> numberOfVertex >> numberOfEdge >> numberOfTreasure;
+            if(!(cin >> numberOfVertex >> numberOfEdge >> numberOfTreasure)){
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "Invalid input, please retry: ";
+                continue;
+            }
 
             graph.resize(4 * numberOfVertex);    
             InitVertexIndexAndTurnCost(graph, numberOfVertex);
