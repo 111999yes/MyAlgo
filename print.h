@@ -14,7 +14,6 @@ std::ostream& operator<<(std::ostream& os, Edge edge) {
 
 std::ostream& operator<<(std::ostream& os, Vertex& vertex) {
     os << "Vertex {" << "\n";
-    os << "OriIdx: " << vertex.originalIdx << ",dir: " << vertex.direction << ",RealIdx: " << vertex.vertexRealIdx << std::endl;
     for(auto it = vertex.adjacentEdge.begin(); it != vertex.adjacentEdge.end(); ++it) {
         os << (*it) << (((it+1) == vertex.adjacentEdge.end()) ? " end\n" : " ,\n");
     }
@@ -26,9 +25,8 @@ std::ostream& operator<<(std::ostream& os, Vertex& vertex) {
 template <typename T>
 void printVector_in_Graph(std::vector<T>& v) {
     std::cout << "Graph start" << std::endl;
-    for(auto it = v.begin(); it != v.end(); ++it) {
+    for(const auto const it = v.begin(); it != v.end(); ++it) {
         std::cout << (*it);
     }
     std::cout << "Graph end" << std::endl;
-
 }

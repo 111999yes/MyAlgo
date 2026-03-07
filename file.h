@@ -9,9 +9,9 @@
 #include "parser.h"
 #include "function.h"
 
-void ReadFile(int& numberOfVertex,int& numberOfEdge, std::vector<Vertex>& graph){
+void ReadFile(int& numberOfVertex,int& numberOfEdge, int& numberOfTreasure, std::vector<Vertex>& graph){
     std::string fileName;
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    std::cout << "Please input the file name: ";
     std::getline(std::cin, fileName);
     std::ifstream inputFile;
     inputFile.open(fileName, std::ios::in);
@@ -20,23 +20,20 @@ void ReadFile(int& numberOfVertex,int& numberOfEdge, std::vector<Vertex>& graph)
         exit(0);
     }
     
-    std::string initNumbers;
-    std::getline(inputFile, initNumbers);
-    std::stringstream ss(initNumbers);
-    int init_num;
-    ss >> init_num;
-    numberOfVertex = init_num;
-    ss >> init_num;
-    numberOfEdge = init_num;
+    inputFile >> numberOfVertex >> numberOfEdge >> numberOfTreasure;
+
     graph.resize(4*numberOfVertex);    
     InitVertexIndexAndTurnCost(graph, numberOfVertex);
 
+    inputFile.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     std::string inputLine;
+    int lines = 0;
     while(std::getline(inputFile, inputLine)){
         std::vector<Parameters> lineResult = ParseEdgeInput(inputLine);
         for(auto& parameter : lineResult){
             ParametersInput(graph, parameter);
         }
+        ++lines;
     }
 
     inputFile.close();

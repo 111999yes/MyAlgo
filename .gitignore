@@ -6,6 +6,7 @@
 #test file
 test.cpp
 *.txt
+print.h
 
 #TODO file
 TODO.txt
