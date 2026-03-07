@@ -44,9 +44,6 @@ void InitVertexIndexAndTurnCost(std::vector<Vertex>& graph, int numberOfVertex){
         int baseIdx = 4 * originalIdx;
         for(int dir = 0; dir < 4; ++dir){
             int vertexRealIdx = baseIdx + dir;
-            graph[vertexRealIdx].originalIdx = originalIdx;
-            graph[vertexRealIdx].vertexRealIdx = vertexRealIdx;
-            graph[vertexRealIdx].direction = dir;
             
             graph[vertexRealIdx].AppendEdge(Edge(Constant::Right_Turn_Cost, baseIdx + ((dir + 1) % 4)));
             graph[vertexRealIdx].AppendEdge(Edge(Constant::Left_Turn_Cost, baseIdx + ((dir + 3) % 4)));
