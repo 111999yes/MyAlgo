@@ -8,42 +8,42 @@ using namespace std;
 #include "file.h"
 
 int main(){
-    int numberOfVertex = 0, numberOfEdge = 0, numberOfTreasure = 0;
+    int numberOfVertex = 0;
     vector<Vertex> graph;
     
     cout << "Do you want to load a file?[Y/N]: " << endl;
-    string enter;
-    while(cin >> enter) {
-        if(enter == "Y" || enter == "y"){
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            ReadFile(numberOfVertex, numberOfEdge, numberOfTreasure, graph);
+    string input;
+    while(getline(cin, input)) {
+        if(input == "Y" || input == "y"){
+            ReadFile(numberOfVertex, graph);
             break;
         }
-        else if(enter == "N" || enter == "n"){
-            cout << "Please enter the number of vertex, edge, and treasure point: ";
-            if(!(cin >> numberOfVertex >> numberOfEdge >> numberOfTreasure)){
-                cin.clear();
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                cout << "Invalid input, please retry: ";
+        else if(input == "N" || input == "n"){
+            cout << "Please enter the number of vertex: ";
+            if(!(getline(cin, input))) break;
+            stringstream ss(input);
+            if(!(ss >> numberOfVertex)){
+                cout << "Invalid input, please retry";
                 continue;
             }
 
-            graph.resize(4 * numberOfVertex);    
+            graph.assign(4 * numberOfVertex, Vertex());    
             InitVertexIndexAndTurnCost(graph, numberOfVertex);
 
-            cout << "Please enter the start, end, and the weight of an edge: \n";
-            for(int i = 0; i < numberOfEdge; ++i){
-                int start, end, direction;
-                double weight;
-                cin >> start >> end >> weight >> direction;
-                Facing facing = IntToFacing(direction);
-                ParametersInput(graph, start, end, weight, facing);
+            cout << "Please enter the information of adjacent edges of vertexs: \n";
+            while(true){
+                if(!(getline(cin, input))) break;
+                if(isFinish(input)) break;
+                vector<Parameters> lineResult = ParseEdgeInput(input);
+                for(auto& parameter : lineResult){
+                    ParametersInput(graph, parameter);
+                }
             }
 
-            cout << "Please enter the score of the nodes: \n";
-            for(int i = 0; i < numberOfTreasure; ++i){
-                string input;
-                cin >> input;
+            cout << "Please enter the score of the vertexs: \n";
+            while(true){
+                if(!getline(cin, input)) break;
+                if(isFinish(input)) break;
                 pair<int, int> indexAndScore = ParseScoreInput(input);
                 TreasureInput(indexAndScore, graph);
             }

@@ -69,3 +69,10 @@ std::pair<int, int> ParseScoreInput(const std::string& input){
     result.second = std::stoi(input.substr(idx + 1));
     return result;
 }
+
+bool isFinish(std::string input){
+    input = Upper(input);
+    input = RemoveSpace(input);
+    if(input == "Q") return true;
+    return false;
+}

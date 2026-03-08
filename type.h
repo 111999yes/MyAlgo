@@ -7,7 +7,7 @@ public:
 
     static constexpr double Left_Turn_Cost = 10.0;
     static constexpr double Right_Turn_Cost = 10.0;
-    static constexpr double Back_Turn_Cost = 21.0;
+    static constexpr double Back_Turn_Cost = 19.0;
     static constexpr double Straight_Cost = 0.0;
 
     static constexpr double Edge_Walking_Cost = 0.0;
@@ -37,6 +37,7 @@ std::string Upper(const std::string& s){
     }
     return temp;
 }
+
 std::string RemoveSpace(const std::string& s) {
     std::string clean;
     for(const char& c : s) {
@@ -44,6 +45,7 @@ std::string RemoveSpace(const std::string& s) {
     }
     return clean;
 }
+
 Facing IntToFacing(int _input){
     if(_input == 0) return Facing::NORTH;
     if(_input == 1) return Facing::EAST;
@@ -58,12 +60,13 @@ std::string FacingToString(const Facing& facing){
     return "west";
 }
 
-Facing StringToFacing(const std::string& s){
-    std::string temp = RemoveSpace(Upper(s));   //or parser cannot deal with spaces
-    if(temp == "NORTH" || temp == "N") return Facing::NORTH;
-    if(temp == "EAST" || temp == "E") return Facing::EAST;
-    if(temp == "SOUTH" || temp == "S") return Facing::SOUTH;
-    if(temp == "WEST" || temp == "W") return Facing::WEST;
+Facing StringToFacing(std::string s){
+    s = Upper(s);
+    s = RemoveSpace(s);
+    if(s == "NORTH" || s == "N") return Facing::NORTH;
+    if(s == "EAST" || s == "E") return Facing::EAST;
+    if(s == "SOUTH" || s == "S") return Facing::SOUTH;
+    if(s == "WEST" || s == "W") return Facing::WEST;
     return Facing::UNDEFINED;
 }
 
