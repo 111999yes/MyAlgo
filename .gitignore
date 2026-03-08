@@ -11,8 +11,10 @@ print.h
 #TODO file
 TODO.txt
 
-#png
+#visual
 *.png
+*.mp4
 
 #environment
 .venv/
+__pycache__/
