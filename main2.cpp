@@ -7,13 +7,11 @@ using namespace std;
 #include "type.h"
 #include "file.h"
 #include "algo.h"
+#include "print.h"
 
 int main(){
     int numberOfVertex = 0;
     vector<Vertex> graph;
-
-//===================Input Part===================
-
 
     cout << "Do you want to load a file?[Y/N]: ";
     string input;
@@ -58,7 +56,11 @@ int main(){
         }
     }
 
-//===================Execute Part===================
+    printVector_in_Graph(graph);
+//================find a single route part================
+
+    vector<double> distance;
+    vector<vector<int>> lastPoint;
 
     cout << "Please enter \"startPoint\" , \"initial direction\" ,and \"endPoint\"" << endl;
     int startPoint, initDir;
