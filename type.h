@@ -49,7 +49,7 @@ std::string Upper(const std::string& s){
 std::string RemoveSpace(const std::string& s) {
     std::string clean;
     for(const char& c : s) {
-        if(c != ' ') clean += c; 
+        if(c != ' ') clean += c;
     }
     return clean;
 }
