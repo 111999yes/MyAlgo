@@ -21,6 +21,14 @@ enum class Facing{
     UNDEFINED
 };
 
+enum class Movement{
+    MOVE_FORWARD,
+    TURN_LEFT,
+    TURN_RIGHT,
+    TURN_BACK,
+    UNDEFINED
+};
+
 struct Parameters{
     int start;
     int end;

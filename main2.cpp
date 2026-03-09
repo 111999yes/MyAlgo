@@ -6,6 +6,7 @@ using namespace std;
 #include "function.h"
 #include "type.h"
 #include "file.h"
+#include "algo.h"
 
 int main(){
     int numberOfVertex = 0;
