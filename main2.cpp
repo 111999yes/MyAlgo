@@ -7,12 +7,13 @@ using namespace std;
 #include "type.h"
 #include "file.h"
 #include "algo.h"
+#include "print.h"
 
 int main(){
     int numberOfVertex = 0;
     vector<Vertex> graph;
 
-    cout << "Do you want to load a file?[Y/N]: " << endl;
+    cout << "Do you want to load a file?[Y/N]: ";
     string input;
     while(getline(cin, input)) {
         if(input == "Y" || input == "y"){
@@ -55,6 +56,7 @@ int main(){
         }
     }
 
+    printVector_in_Graph(graph);
 //================find a single route part================
 
     vector<double> distance;
