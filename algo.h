@@ -8,7 +8,22 @@
 
 int DetermineEndRealIdx(const std::vector<Vertex>& graph, const std::vector<double>& distance){
     // TODO: decide the function
-    return 0;
+    std::vector<double> ratio;
+    ratio.assign(graph.size(), 0);
+
+    int endRealIdx = -1;
+    double maxRatio = -1.0;
+
+    for(std::size_t i = 0; i < graph.size(); ++i){
+        if(graph[i].score <= 0 || distance[i] >= INF || distance[i] == 0) continue;
+        ratio[i] = (double)graph[i].score / distance[i];
+        if(maxRatio < ratio[i]){
+            maxRatio = ratio[i];
+            endRealIdx = i;
+        }
+    }
+
+    return endRealIdx;
 }
 
 std::vector<Movement> DecideCarMovement(const std::vector<int>& path){
@@ -53,21 +68,7 @@ void GoToTreasure(int& start, int& direction, std::vector<Vertex>& graph, std::v
     allPath.clear();
     std::vector<int> tempPath;
 
-    std::vector<double> ratio; //TODO: double curRatio = -1;
-    ratio.assign(graph.size(), 0);
-
-    double maxRatio = -1.0;
-    int endRealIdx = -1;
-    for(std::size_t i = 0; i < graph.size(); ++i){
-        if(graph[i].score <= 0 || distance[i] == 0 || distance[i] >= INF) continue;
-        ratio[i] = (double)graph[i].score / distance[i];
-        if(maxRatio < ratio[i]){
-            maxRatio = ratio[i];
-            endRealIdx = i;
-        }
-    }
-    //TODO: make the endRealIdx be decided by the function
-    // int endRealIdx = DetermineEndRealIdx(graph, distance);
+    int endRealIdx = DetermineEndRealIdx(graph, distance);
     if(endRealIdx != -1){
         FindAllRoute(lastPoint, endRealIdx, startRealIdx, allPath, tempPath);
         ReverseRoute(allPath);
