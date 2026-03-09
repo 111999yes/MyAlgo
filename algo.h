@@ -15,7 +15,7 @@ int DetermineEndRealIdx(const std::vector<Vertex>& graph, const std::vector<doub
     double maxRatio = -1.0;
 
     for(std::size_t i = 0; i < graph.size(); ++i){
-        if(graph[i].score <= 0 || distance[i] >= INF || distance[i] == 0) continue;
+        if(graph[i].score <= 0 || distance[i] >= INF || distance[i] <= 1e-8) continue;
         ratio[i] = (double)graph[i].score / distance[i];
         if(maxRatio < ratio[i]){
             maxRatio = ratio[i];
@@ -80,12 +80,52 @@ void GoToTreasure(int& start, int& direction, std::vector<Vertex>& graph, std::v
     }
 }
 
-void Execute(std::vector<Vertex>& graph, int start, int initDir){
+void Execute(std::vector<Vertex>& graph, int start, int initDir) {
     std::vector<double> distance;
     std::vector<std::vector<int>> lastPoint;
     std::vector<std::vector<int>> allPath;
-    while(true){
-        GoToTreasure(start, initDir, graph, distance, lastPoint, allPath);
-        if(start == -1) break;
+    
+    int missionCount = 0;
+    int currentStart = start;
+    int currentDir = initDir;
+
+    std::cout << "\n========== 自動尋寶任務開始 ==========" << std::endl;
+    std::cout << "起點路口: " << currentStart << " | 初始朝向: " << FacingToString(IntToFacing(currentDir)) << std::endl;
+
+    while (true) {
+
+        GoToTreasure(currentStart, currentDir, graph, distance, lastPoint, allPath);
+
+        if (currentStart == -1) {
+            std::cout << "\n[訊息] 地圖上已無可抵達的寶藏點。任務結束。" << std::endl;
+            break;
+        }
+
+        missionCount++;
+        std::cout << "\n------------------------------------" << std::endl;
+        std::cout << "【任務 #" << missionCount << "】前往目標路口: " << currentStart << std::endl;
+
+        if (!allPath.empty()) {
+            const std::vector<int>& path = allPath[0];
+            std::vector<Movement> movements = DecideCarMovement(path);
+            std::cout << "詳細移動路徑 (位置, 朝向):" << std::endl;
+            for (size_t i = 0; i < path.size(); ++i) {
+                int nodeIdx = path[i] / 4;
+                Facing face = IntToFacing(path[i] % 4);
+                std::cout << "  步驟 " << std::setw(2) << i << ": [路口 " << std::setw(2) << nodeIdx << ", 朝向 " << std::setw(5) << FacingToString(face) << "]";
+                if (i < movements.size()) {
+                    std::cout << " -> 指令: ";
+                    switch (movements[i]) {
+                        case Movement::MOVE_FORWARD: std::cout << "直行"; break;
+                        case Movement::TURN_LEFT:    std::cout << "左轉"; break;
+                        case Movement::TURN_RIGHT:   std::cout << "右轉"; break;
+                        case Movement::TURN_BACK:    std::cout << "迴轉"; break;
+                        default:                     std::cout << "停止"; break;
+                    }
+                }
+                std::cout << std::endl;
+            }
+        }
     }
+    std::cout << "====================================\n" << std::endl;
 }
