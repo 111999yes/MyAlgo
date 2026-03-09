@@ -19,7 +19,7 @@ void ReadFile(int& numberOfVertex, std::vector<Vertex>& graph){
         std::cout << "Can not open file\n";
         exit(0);
     }
-    
+
     inputFile >> numberOfVertex;
 
     graph.assign(4 * numberOfVertex, Vertex());

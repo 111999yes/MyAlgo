@@ -22,7 +22,6 @@ int DetermineEndRealIdx(const std::vector<Vertex>& graph, const std::vector<doub
             endRealIdx = i;
         }
     }
-
     return endRealIdx;
 }
 
@@ -55,13 +54,13 @@ void ClearScore(int endRealIdx, std::vector<Vertex>& graph){
 }
 
 void GoToTreasure(int& start, int& direction, std::vector<Vertex>& graph, std::vector<double>& distance, std::vector<std::vector<int>>& lastPoint, std::vector<std::vector<int>>& allPath){
-    
+
     int numberOfRealVertex = graph.size();
 
     int startRealIdx = GetVertexRealIdx(start, static_cast<Facing>(direction));
     distance.assign(numberOfRealVertex, INF);
     lastPoint.assign(numberOfRealVertex, std::vector<int> ());
-    
+
 
     dijkstra(graph, distance, lastPoint, startRealIdx);
 

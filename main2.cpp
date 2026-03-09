@@ -11,7 +11,7 @@ using namespace std;
 int main(){
     int numberOfVertex = 0;
     vector<Vertex> graph;
-    
+
     cout << "Do you want to load a file?[Y/N]: " << endl;
     string input;
     while(getline(cin, input)) {
@@ -28,7 +28,7 @@ int main(){
                 continue;
             }
 
-            graph.assign(4 * numberOfVertex, Vertex());    
+            graph.assign(4 * numberOfVertex, Vertex());
             InitVertexIndexAndTurnCost(graph, numberOfVertex);
 
             cout << "Please enter the information of adjacent edges of vertexs: \n";
