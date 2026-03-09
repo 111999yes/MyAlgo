@@ -6,6 +6,9 @@
 class Vertex{
 public:
 
+    int originalIdx;//(0~n-1)
+    int direction;//(0~3)
+    int vertexRealIdx;//(0~4n-1)
     int score;
 
     std::vector<Edge> adjacentEdge;
