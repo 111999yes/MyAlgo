@@ -22,7 +22,6 @@ int DetermineEndRealIdx(const std::vector<Vertex>& graph, const std::vector<doub
             endRealIdx = i;
         }
     }
-
     return endRealIdx;
 }
 
