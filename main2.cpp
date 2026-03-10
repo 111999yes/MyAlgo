@@ -59,10 +59,7 @@ int main(){
     printVector_in_Graph(graph);
 //================find a single route part================
 
-    vector<double> distance;
-    vector<vector<int>> lastPoint;
-
-    cout << "Please enter \"startPoint\" , \"initial direction\" ,and \"endPoint\"" << endl;
+    cout << "Please enter \"startPoint\" , \"initial direction\"" << endl;
     int startPoint, initDir;
     if(!(cin >> startPoint >> initDir)){
         cout << "Invalid input format!\n";
