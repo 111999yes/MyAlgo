@@ -10,6 +10,8 @@ using namespace std;
 #include "print.h"
 
 int main(){
+    std::ios::sync_with_stdio(0);
+    cin.tie(0);
     int numberOfVertex = 0;
     vector<Vertex> graph;
 

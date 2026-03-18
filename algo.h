@@ -58,8 +58,12 @@ void GoToTreasure(int& start, int& direction, std::vector<Vertex>& graph, std::v
     int numberOfRealVertex = graph.size();
 
     int startRealIdx = GetVertexRealIdx(start, static_cast<Facing>(direction));
-    distance.assign(numberOfRealVertex, INF);
-    lastPoint.assign(numberOfRealVertex, std::vector<int> ());
+    // distance.assign(numberOfRealVertex, INF);
+    std::fill(distance.begin(), distance.end(), INF);
+    // lastPoint.assign(numberOfRealVertex, std::vector<int> ());
+    for(auto& p : lastPoint){
+        p.clear();
+    }
 
 
     dijkstra(graph, distance, lastPoint, startRealIdx);
