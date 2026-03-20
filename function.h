@@ -114,6 +114,34 @@ void dijkstra(const std::vector<Vertex>& graph, std::vector<double>& distance, s
 
 }
 
+void dijkstra(const std::vector<Vertex>& graph, std::vector<double>& distance, int startRealIdx){
+    int totalVertex = graph.size();
+    distance.assign(totalVertex, INF);
+
+    std::priority_queue<std::pair<double, int>, std::vector<std::pair<double, int>>, std::greater<std::pair<double, int>>> pq;
+
+    distance[startRealIdx] = 0;
+    pq.push({0, startRealIdx});
+
+    while(!pq.empty()){
+        double dis = pq.top().first;
+        int curVertexRealIdx = pq.top().second;
+        pq.pop();
+
+        if(dis > distance[curVertexRealIdx]) continue;
+
+        for(const auto& edge : graph[curVertexRealIdx].adjacentEdge){
+            double weight = edge.weight;
+            int terminal = edge.terminal;
+            if(distance[curVertexRealIdx] + weight < distance[terminal]){
+                distance[terminal] = distance[curVertexRealIdx] + weight;
+                pq.push({distance[terminal], terminal});
+            }
+        }    
+    }
+
+}
+
 void FindAllRoute(const std::vector<std::vector<int>>& lastPoint, int curVertexRealIdx, int startVertexRealIdx, std::vector<std::vector<int>>& allPath, std::vector<int>& tempPath){
     if(tempPath.empty()) tempPath.push_back(curVertexRealIdx);
     if(curVertexRealIdx == startVertexRealIdx){
