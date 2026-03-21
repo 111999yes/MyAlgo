@@ -26,8 +26,22 @@ def drawGraph(G, pos, Paths):
     inter_labels = {(u, v): d['weight'] for u, v, d in G.edges(data=True) if (u, v) in inter_edges}
 
     nx.draw_networkx_edges(G, pos, edgelist=intra_edges, arrowstyle='->', arrowsize=10, edge_color='gray', connectionstyle='arc3,rad=0')
-    nx.draw_networkx_edges(G, pos, edgelist=inter_edges, arrowstyle='->', arrowsize=10, edge_color='black', connectionstyle= f'arc3,rad={arc_value}')
-
+    for (u, v) in inter_edges:
+        path = get_arc_path(pos[u], pos[v], -arc_value, 100)
+        # path[:,0] 是 x 座標，path[:,1] 是 y 座標
+        plt.plot(path[:,0], path[:,1], color='black', zorder=1)
+        arrow_tail = path[90]  
+        arrow_head = path[95]  
+        ax.annotate('', 
+                    xy=arrow_head,     # 箭頭尖端的位置
+                    xytext=arrow_tail, # 箭頭尾巴的位置
+                    arrowprops=dict(
+                        arrowstyle="->",  # 實心箭頭樣式
+                        color='black',      # 與線條同色
+                        lw=1,            # 線條粗細
+                        mutation_scale=15  # 箭頭大小 (數值越大箭頭越明顯)
+                    ),
+                    zorder=2) # 讓箭頭稍微浮在線條上方
     
     intra_text = nx.draw_networkx_edge_labels(
         G, pos, 
