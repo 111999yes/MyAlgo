@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+#include <queue>
 
 #include "type.h"
 #include "edge.h"
@@ -54,6 +55,12 @@ std::vector<std::vector<double>> CalTreasureDis(const std::vector<Vertex>& graph
     return distanceBetweenTreasure;
 }
 
-std::vector<int> Permutate(const std::vector<Vertex>& graph, const double** distance){
-
+std::queue<int> Permutate(const std::vector<Vertex>& graph, const std::vector<std::vector<double>>& distance){
+    std::queue<int> endRealIdx;
+    //TODO:
+    //DP to find the order of the treasure point(Real index i.e. including facing)
+    endRealIdx.push(45);
+    endRealIdx.push(35);
+    endRealIdx.push(9);
+    return endRealIdx;
 }

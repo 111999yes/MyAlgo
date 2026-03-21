@@ -10,8 +10,6 @@ using namespace std;
 #include "print.h"
 
 int main(){
-    std::ios::sync_with_stdio(0);
-    cin.tie(0);
     int numberOfVertex = 0;
     vector<Vertex> graph;
 
@@ -58,25 +56,47 @@ int main(){
         }
     }
 
-    printVector_in_Graph(graph);
+    //printVector_in_Graph(graph);
 //================find a single route part================
 
-    cout << "Please enter \"startPoint\" , \"initial direction\"" << endl;
-    int startPoint, initDir;
-    if(!(cin >> startPoint >> initDir)){
-        cout << "Invalid input format!\n";
-        exit(0);
-    }
-    if(startPoint >= numberOfVertex || startPoint < 0){
-        cout << "Invalid start point index\n";
-        exit(0);
-    }
-    if(initDir < 0 || initDir > 3){
-        cout << "Invalid initial direction\n";
-        exit(0);
-    }
 
-    Execute(graph, startPoint, initDir);
+    while(true){
+
+        cout << "Please enter \"startPoint\" , \"initial direction\"" << endl;
+        int startPoint, initDir;
+        if(!(cin >> startPoint >> initDir)){
+            cout << "Invalid input format!\n";
+            exit(0);
+        }
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        if(startPoint >= numberOfVertex || startPoint < 0){
+            cout << "Invalid start point index\n";
+            exit(0);
+        }
+        if(initDir < 0 || initDir > 3){
+            cout << "Invalid initial direction\n";
+            exit(0);
+        }
+
+        std::queue<int> order = Permutate(graph, CalTreasureDis(graph, startPoint, IntToFacing(initDir)));
+
+        if (order.empty()) {
+            std::cout << "地圖上已無剩餘寶藏點，程式終止。" << std::endl;
+            break;
+        }
+
+
+        queue<int> tmp = order;
+
+        while(tmp.size()){
+            cout << tmp.front() << " ";
+            tmp.pop();
+        }
+        cout << "\n||||||||||||||||||||||\n\n";
+
+        Execute(graph, startPoint, initDir, order);
+        if(order.size() == 0) break;
+    }
 
     return 0;
 }

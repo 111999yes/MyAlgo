@@ -5,25 +5,7 @@
 #include "vertex.h"
 #include "edge.h"
 #include "function.h"
-
-int DetermineEndRealIdx(const std::vector<Vertex>& graph, const std::vector<double>& distance){
-    // TODO: decide the function
-    std::vector<double> ratio;
-    ratio.assign(graph.size(), 0);
-
-    int endRealIdx = -1;
-    double maxRatio = -1.0;
-
-    for(std::size_t i = 0; i < graph.size(); ++i){
-        if(graph[i].score <= 0 || distance[i] >= INF || distance[i] <= 1e-8) continue;
-        ratio[i] = (double)graph[i].score / distance[i];
-        if(maxRatio < ratio[i]){
-            maxRatio = ratio[i];
-            endRealIdx = i;
-        }
-    }
-    return endRealIdx;
-}
+#include "permutation.h"
 
 std::vector<Movement> DecideCarMovement(const std::vector<int>& path){
     size_t numberOfVertexInPath = path.size();
@@ -53,14 +35,12 @@ void ClearScore(int endRealIdx, std::vector<Vertex>& graph){
     }
 }
 
-void GoToTreasure(int& start, int& direction, std::vector<Vertex>& graph, std::vector<double>& distance, std::vector<std::vector<int>>& lastPoint, std::vector<std::vector<int>>& allPath){
+void GoToTreasure(int& start, int endPoint, int& direction, std::vector<Vertex>& graph, std::vector<double>& distance, std::vector<std::vector<int>>& lastPoint, std::vector<std::vector<int>>& allPath){
 
     int numberOfRealVertex = graph.size();
 
     int startRealIdx = GetVertexRealIdx(start, static_cast<Facing>(direction));
-    // distance.assign(numberOfRealVertex, INF);
     std::fill(distance.begin(), distance.end(), INF);
-    // lastPoint.assign(numberOfRealVertex, std::vector<int> ());
     for(auto& p : lastPoint){
         p.clear();
     }
@@ -71,20 +51,13 @@ void GoToTreasure(int& start, int& direction, std::vector<Vertex>& graph, std::v
     allPath.clear();
     std::vector<int> tempPath;
 
-    int endRealIdx = DetermineEndRealIdx(graph, distance);
-    if(endRealIdx != -1){
-        FindAllRoute(lastPoint, endRealIdx, startRealIdx, allPath, tempPath);
-        ReverseRoute(allPath);
-        ClearScore(endRealIdx, graph);
-        start = endRealIdx / 4;
-        direction = endRealIdx % 4;
-    }
-    else{
-        start = -1;
-    }
+    FindAllRoute(lastPoint, endPoint, startRealIdx, allPath, tempPath);
+    ReverseRoute(allPath);
+    start = endPoint / 4;
+    direction = endPoint % 4;
 }
 
-void Execute(std::vector<Vertex>& graph, int start, int initDir) {
+void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>& order){
     std::vector<double> distance;
     std::vector<std::vector<int>> lastPoint;
     std::vector<std::vector<int>> allPath;
@@ -98,12 +71,14 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir) {
 
     while (true) {
 
-        GoToTreasure(currentStart, currentDir, graph, distance, lastPoint, allPath);
-
-        if (currentStart == -1) {
+        if (order.size() == 0){
             std::cout << "\n[訊息] 地圖上已無可抵達的寶藏點。任務結束。" << std::endl;
             break;
         }
+
+        int curEndPoint = order.front();
+
+        GoToTreasure(currentStart, curEndPoint, currentDir, graph, distance, lastPoint, allPath);
 
         missionCount++;
         std::cout << "\n------------------------------------" << std::endl;
@@ -130,6 +105,20 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir) {
                 std::cout << std::endl;
             }
         }
+        std::string restartInput;
+        std::cout << "Do you want to restart [Y/N]: ";
+        std::getline(std::cin, restartInput);
+        if(restartInput == "Y" || restartInput == "y"){
+            std::string reachEndInput;
+            std::cout << "Reach end [Y/N]: ";
+            std::getline(std::cin, reachEndInput);
+            if(reachEndInput == "Y" || reachEndInput == "y") ClearScore(curEndPoint, graph);
+            return;
+        }
+        
+        ClearScore(curEndPoint, graph);
+        order.pop();
+
     }
     std::cout << "====================================\n" << std::endl;
 }
