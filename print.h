@@ -5,23 +5,12 @@
 #include "vertex.h"
 #include <iomanip>
 
-std::ostream& operator<<(std::ostream& os, const Edge edge) {
+std::ostream& operator<<(std::ostream& os, const Edge& edge) {
     os << "Edge [";
     os << "weight : " << std::setw(3) << edge.weight;
     os << ", terminal : " <<  std::setw(3) << edge.terminal << "]";
     return os;
 }
-/*
-std::ostream& operator<<(std::ostream& os, const Vertex& vertex) {
-    os << "Vertex {" << "\n";
-    os << "OriIdx: " << vertex.originalIdx << ",dir: " << vertex.direction << ",RealIdx: " << vertex.vertexRealIdx << std::endl;
-    for(auto it = vertex.adjacentEdge.begin(); it != vertex.adjacentEdge.end(); ++it) {
-        os << (*it) << (((it+1) == vertex.adjacentEdge.end()) ? " end\n" : " ,\n");
-    }
-    os << "}\n";
-    return os;
-}
-*/
 
 template <typename T>
 void printVector_in_Graph(const std::vector<T>& v) {
@@ -40,5 +29,4 @@ void print_Vertex(Vertex vertex, int i) {
         std::cout << (*it) << (((it+1) == vertex.adjacentEdge.end()) ? " end\n" : " ,\n");
     }
     std::cout << "}\n";
-
 }

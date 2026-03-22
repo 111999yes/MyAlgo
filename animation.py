@@ -9,6 +9,7 @@ arc_value = 0.37
 
 def drawGraph(G, pos, Paths):
     fig, ax = plt.subplots(figsize=(10, 10))
+    ax.set_aspect('equal')
     nx.draw_networkx_nodes(G, pos, node_size=350, node_color='lightblue', edgecolors='navy', linewidths=0.8)
     # 畫出標籤 (節點名稱)
     plot_labels = nx.draw_networkx_labels(G, pos, font_size=9)
