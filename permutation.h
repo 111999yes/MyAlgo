@@ -92,14 +92,36 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
         }
     }
 
-    int lastIdx = -1;
-    double minTotalDis = INF;
-    int finalMask = totalMask - 1;
+    double limitCost = 100.0;   //TODO: decide the limit cost
 
-    for(int i = 0; i < numberOfTreasure; ++i){
-        if(dp[finalMask][i] < minTotalDis){
-            minTotalDis = dp[finalMask][i];
-            lastIdx = i;
+    int bestLastIdx = -1;
+    int bestMask = -1;
+    int maxScore = -1;
+    double minDisForMaxScore = INF;
+
+    for(int mask = 0; mask < totalMask; ++mask){
+        int currentScore = 0;
+        for(int bit = 1; bit < numberOfTreasure; ++bit){
+            if(mask & (1 << bit)){
+                int realIdx = treasureOriIdx[bit] * 4;
+                currentScore += graph[realIdx].score;
+            }
+        }
+
+        for(int i = 0; i < numberOfTreasure; ++i){
+            if(mask & (1 << i) && dp[mask][i] <= limitCost){
+                if(currentScore > maxScore){
+                    maxScore = currentScore;
+                    bestMask = mask;
+                    bestLastIdx = i;
+                    minDisForMaxScore = dp[mask][i];
+                }
+                else if(currentScore == maxScore && dp[mask][i] < minDisForMaxScore){
+                    bestLastIdx = i;
+                    minDisForMaxScore = dp[mask][i];
+                    bestMask = mask;
+                }
+            }
         }
     }
 
