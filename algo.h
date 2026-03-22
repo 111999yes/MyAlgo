@@ -37,8 +37,6 @@ void ClearScore(int endRealIdx, std::vector<Vertex>& graph){
 
 void GoToTreasure(int& start, int endPoint, int& direction, std::vector<Vertex>& graph, std::vector<double>& distance, std::vector<std::vector<int>>& lastPoint, std::vector<std::vector<int>>& allPath){
 
-    int numberOfRealVertex = graph.size();
-
     int startRealIdx = GetVertexRealIdx(start, static_cast<Facing>(direction));
     std::fill(distance.begin(), distance.end(), INF);
     for(auto& p : lastPoint){
@@ -77,6 +75,7 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
         }
 
         int curEndPoint = order.front();
+        order.pop();
 
         GoToTreasure(currentStart, curEndPoint, currentDir, graph, distance, lastPoint, allPath);
 
@@ -117,7 +116,6 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
         }
         
         ClearScore(curEndPoint, graph);
-        order.pop();
 
     }
     std::cout << "====================================\n" << std::endl;

@@ -8,14 +8,16 @@
 #include "function.h"
 #include "parser.h"
 
-std::vector<std::vector<double>> CalTreasureDis(const std::vector<Vertex>& graph, int startPoint, Facing initDir){
+std::vector<int> FindAllTreasureOriIdx(const std::vector<Vertex>& graph, int startPoint){
     std::vector<int> treasureOriIdx;
     treasureOriIdx.push_back(startPoint);
     for(std::size_t i = 0; i < graph.size(); i += 4){
-        if(graph[i].score != 0 && i / 4 != startPoint){
-            treasureOriIdx.push_back(i / 4);
-        }
+        if(graph[i].score != 0 && (int)i / 4 != startPoint) treasureOriIdx.push_back(i / 4);
     }
+    return treasureOriIdx;
+}
+
+std::vector<std::vector<double>> CalTreasureDis(const std::vector<Vertex>& graph, const std::vector<int>& treasureOriIdx, int startPoint, Facing initDir){
 
     int numOfTreasure = treasureOriIdx.size();
     std::vector<std::vector<double>> distanceBetweenTreasure(numOfTreasure, std::vector<double>(numOfTreasure, INF));
@@ -55,12 +57,51 @@ std::vector<std::vector<double>> CalTreasureDis(const std::vector<Vertex>& graph
     return distanceBetweenTreasure;
 }
 
-std::queue<int> Permutate(const std::vector<Vertex>& graph, const std::vector<std::vector<double>>& distance){
+std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Facing initDir){
     std::queue<int> endRealIdx;
     //TODO:
     //DP to find the order of the treasure point(Real index i.e. including facing)
-    endRealIdx.push(45);
-    endRealIdx.push(35);
-    endRealIdx.push(9);
+    std::vector<int> treasureOriIdx = FindAllTreasureOriIdx(graph, startPoint);
+    std::vector<std::vector<double>> distanceBetweenTreasure = CalTreasureDis(graph, treasureOriIdx, startPoint, initDir);
+    
+    int numberOfTreasure = treasureOriIdx.size();
+    if(numberOfTreasure < 1) return std::queue<int>();
+
+    int totalMask = 1 << numberOfTreasure;
+
+    std::vector<std::vector<double>> dp(totalMask, std::vector<double>(numberOfTreasure, INF));
+    std::vector<std::vector<int>> parent(totalMask, std::vector<int>(numberOfTreasure, -1));
+
+    dp[1][0] = 0;
+
+    for(int mask = 0; mask < totalMask; ++mask){
+        for(int i = 0; i < numberOfTreasure; ++i){
+            if(!(mask & (1 << i)) || dp[mask][i] == INF) continue;
+
+            for(int next = 0; next < numberOfTreasure; ++next){
+                if(!(mask & (1 << next))){
+                    int nextMask = mask | (1 << next);
+                    double newDis = dp[mask][i] + distanceBetweenTreasure[i][next];
+                    
+                    if(newDis < dp[nextMask][next]){
+                        dp[nextMask][next] = newDis;
+                        parent[nextMask][next] = i;
+                    }
+                }
+            }
+        }
+    }
+
+    int lastIdx = -1;
+    double minTotalDis = INF;
+    int finalMask = totalMask - 1;
+
+    for(int i = 0; i < numberOfTreasure; ++i){
+        if(dp[finalMask][i] < minTotalDis){
+            minTotalDis = dp[finalMask][i];
+            lastIdx = i;
+        }
+    }
+
     return endRealIdx;
 }
