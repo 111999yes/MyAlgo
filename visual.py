@@ -19,7 +19,8 @@ from geometry import get_arc_midpoint
 dir_map = {'north': 0, 'east': 1, 'south': 2, 'west': 3}
 
 Vertexs, Paths = Execute_and_Parse(dir_map)
+
 G, pos = Layout(Vertexs)
 drawGraph(G, pos, Paths)
-aniAlgo(G, pos, Paths)
+#aniAlgo(G, pos, Paths)
 
