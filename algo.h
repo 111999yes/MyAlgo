@@ -93,43 +93,48 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir) {
     int currentStart = start;
     int currentDir = initDir;
 
-    std::cout << "\n========== 自動尋寶任務開始 ==========" << std::endl;
-    std::cout << "起點路口: " << currentStart << " | 初始朝向: " << FacingToString(IntToFacing(currentDir)) << std::endl;
+std::cout << "\n========== Auto Treasure Hunt Started ==========" << std::endl;
+    std::cout << "Start Node: " << currentStart << " | Initial Facing: " << FacingToString(IntToFacing(currentDir)) << std::endl;
 
     while (true) {
 
         GoToTreasure(currentStart, currentDir, graph, distance, lastPoint, allPath);
 
         if (currentStart == -1) {
-            std::cout << "\n[訊息] 地圖上已無可抵達的寶藏點。任務結束。" << std::endl;
+            std::cout << "\n[Info] No reachable treasure points left on the map. Mission complete." << std::endl;
             break;
         }
 
         missionCount++;
         std::cout << "\n------------------------------------" << std::endl;
-        std::cout << "【任務 #" << missionCount << "】前往目標路口: " << currentStart << std::endl;
+        std::cout << "[Mission #" << missionCount << "] Heading to target node: " << currentStart << std::endl;
 
         if (!allPath.empty()) {
             const std::vector<int>& path = allPath[0];
             std::vector<Movement> movements = DecideCarMovement(path);
-            std::cout << "詳細移動路徑 (位置, 朝向):" << std::endl;
+            std::cout << "Detailed Movement Path (Location, Facing):" << std::endl;
             for (size_t i = 0; i < path.size(); ++i) {
                 int nodeIdx = path[i] / 4;
                 Facing face = IntToFacing(path[i] % 4);
-                std::cout << "  步驟 " << std::setw(2) << i << ": [路口 " << std::setw(2) << nodeIdx << ", 朝向 " << std::setw(5) << FacingToString(face) << "]";
+                
+                // Note: You might want to adjust std::setw(5) to something slightly larger 
+                // like std::setw(6) or std::setw(7) if your FacingToString outputs longer English words like "NORTH"
+                std::cout << "  Step " << std::setw(2) << i << ": [Node " << std::setw(2) << nodeIdx << ", Facing " << std::setw(5) << FacingToString(face) << "]";
+                
                 if (i < movements.size()) {
-                    std::cout << " -> 指令: ";
+                    std::cout << " -> Command: ";
                     switch (movements[i]) {
-                        case Movement::MOVE_FORWARD: std::cout << "直行"; break;
-                        case Movement::TURN_LEFT:    std::cout << "左轉"; break;
-                        case Movement::TURN_RIGHT:   std::cout << "右轉"; break;
-                        case Movement::TURN_BACK:    std::cout << "迴轉"; break;
-                        default:                     std::cout << "停止"; break;
+                        case Movement::MOVE_FORWARD: std::cout << "Forward"; break;
+                        case Movement::TURN_LEFT:    std::cout << "Turn-Left"; break;
+                        case Movement::TURN_RIGHT:   std::cout << "Turn-Right"; break;
+                        case Movement::TURN_BACK:    std::cout << "U-Turn"; break;
+                        default:                     std::cout << "Stop"; break;
                     }
                 }
                 std::cout << std::endl;
             }
         }
+        std::cout << "Submission complete.";
     }
     std::cout << "====================================\n" << std::endl;
 }
