@@ -91,8 +91,6 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
                 int nodeIdx = path[i] / 4;
                 Facing face = IntToFacing(path[i] % 4);
                 
-                // Note: You might want to adjust std::setw(5) to something slightly larger 
-                // like std::setw(6) or std::setw(7) if your FacingToString outputs longer English words like "NORTH"
                 std::cout << "  Step " << std::setw(2) << i << ": [Node: " << std::left << std::setw(2) << nodeIdx << ", Facing: " << std::setw(5) << FacingToString(face) << "]";
                 
                 if (i < movements.size()) {
