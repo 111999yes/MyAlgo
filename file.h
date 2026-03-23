@@ -9,9 +9,9 @@
 #include "parser.h"
 #include "function.h"
 
-void ReadFile(int& numberOfVertex,int& numberOfEdge, int& numberOfTreasure, std::vector<Vertex>& graph){
+void ReadFile(int& numberOfVertex, std::vector<Vertex>& graph){
     std::string fileName;
-    std::cout << "Please input the file name: ";
+    std::cout << "Please input the file name: \n";
     std::getline(std::cin, fileName);
     std::ifstream inputFile;
     inputFile.open(fileName, std::ios::in);
@@ -19,10 +19,10 @@ void ReadFile(int& numberOfVertex,int& numberOfEdge, int& numberOfTreasure, std:
         std::cout << "Can not open file\n";
         exit(0);
     }
-    
-    inputFile >> numberOfVertex >> numberOfEdge >> numberOfTreasure;
 
-    graph.resize(4*numberOfVertex);    
+    inputFile >> numberOfVertex;
+
+    graph.assign(4 * numberOfVertex, Vertex());
     InitVertexIndexAndTurnCost(graph, numberOfVertex);
 
     inputFile.ignore(std::numeric_limits<std::streamsize>::max(), '\n');

@@ -10,8 +10,8 @@ public:
     int terminal;
 
     Edge() : weight(0), terminal(0) {}
-    Edge(int _weight, int _terminal) : weight(_weight), terminal(_terminal) {}
+    Edge(double _weight, int _terminal) : weight(_weight), terminal(_terminal) {}
 
-    friend std::ostream& operator<<(std::ostream& os, Edge edge);
+    friend std::ostream& operator<<(std::ostream& os, const Edge& edge);
 
 };

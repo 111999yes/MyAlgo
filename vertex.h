@@ -20,7 +20,7 @@ public:
     void SetupScore(int _score){
         score = _score;
     }
-    
-    friend std::ostream& operator<<(std::ostream& os, Vertex& vertex);
-    
+
+    friend std::ostream& operator<<(std::ostream& os, const Vertex& vertex);
+
 };
