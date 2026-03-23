@@ -58,9 +58,6 @@ std::vector<std::vector<double>> CalTreasureDis(const std::vector<Vertex>& graph
 }
 
 std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Facing initDir){
-    std::queue<int> endRealIdx;
-    //TODO:
-    //DP to find the order of the treasure point(Real index i.e. including facing)
     std::vector<int> treasureOriIdx = FindAllTreasureOriIdx(graph, startPoint);
     std::vector<std::vector<double>> distanceBetweenTreasure = CalTreasureDis(graph, treasureOriIdx, startPoint, initDir);
     
@@ -92,7 +89,7 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
         }
     }
 
-    double limitCost = 100.0;   //TODO: decide the limit cost
+    double limitCost = 100000.0;   //TODO: decide the limit cost
 
     int bestLastIdx = -1;
     int bestMask = -1;
@@ -101,7 +98,7 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
 
     for(int mask = 0; mask < totalMask; ++mask){
         int currentScore = 0;
-        for(int bit = 1; bit < numberOfTreasure; ++bit){
+        for(int bit = 0; bit < numberOfTreasure; ++bit){
             if(mask & (1 << bit)){
                 int realIdx = treasureOriIdx[bit] * 4;
                 currentScore += graph[realIdx].score;
@@ -125,5 +122,30 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
         }
     }
 
+    std::vector<int> pathOrder;
+    int curMask = bestMask;
+
+    while(bestLastIdx != -1){
+        pathOrder.push_back(treasureOriIdx[bestLastIdx]);
+        int prevLastIdx = parent[curMask][bestLastIdx];
+        curMask ^= (1 << bestLastIdx);
+        bestLastIdx = prevLastIdx;
+    }
+
+    std::reverse(pathOrder.begin(), pathOrder.end());
+    if(!pathOrder.empty() && pathOrder[0] == startPoint){
+        pathOrder.erase(pathOrder.begin());
+    }
+
+    std::queue<int> endRealIdx;
+    for(int oriIdx : pathOrder){
+        int baseIdx = 4 * oriIdx;
+        for(int dir = 0; dir < 4; ++dir){
+            if(graph[baseIdx + dir].adjacentEdge.size() == 4){
+                endRealIdx.push(baseIdx + (dir + 2) % 4);
+                break;
+            }
+        }
+    }
     return endRealIdx;
 }

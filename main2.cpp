@@ -78,7 +78,7 @@ int main(){
             exit(0);
         }
 
-        std::queue<int> order = Permutate(graph, CalTreasureDis(graph, startPoint, IntToFacing(initDir)));
+        std::queue<int> order = Permutate(graph, startPoint, IntToFacing(initDir));
 
         if (order.empty()) {
             std::cout << "地圖上已無剩餘寶藏點，程式終止。" << std::endl;
