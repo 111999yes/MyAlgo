@@ -3,7 +3,7 @@ import networkx as nx
 def Layout(Vertexs):
     relative_dir = []
     for vertex in Vertexs:
-        for edge in vertex[3:]:
+        for edge in vertex[4:]:
             if Vertexs[edge[1]][0] > vertex[0]:
                 relative_dir.append([vertex[0], Vertexs[edge[1]][0], vertex[1]])
 
@@ -20,7 +20,8 @@ def Layout(Vertexs):
         OriIdx = vertex[0]
         dir = vertex[1]
         RealIdx = vertex[2]
-        G.add_node(RealIdx, direction = dir, group = OriIdx)
+        score_value = vertex[3]
+        G.add_node(RealIdx, direction = dir, group = OriIdx, score = score_value)
 
         #找是否有相鄰的邊，更新那個大點的center
         for r_dir in relative_dir:
@@ -48,6 +49,6 @@ def Layout(Vertexs):
         elif dir == 3:
             pos[RealIdx] = (center_x[OriIdx] - delta, center_y[OriIdx])
 
-        for edge in vertex[3:]:
+        for edge in vertex[4:]:
             G.add_edge(RealIdx, edge[1], weight = edge[0]) 
     return G, pos

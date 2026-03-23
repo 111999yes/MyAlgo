@@ -11,7 +11,7 @@
 
 void ReadFile(int& numberOfVertex, std::vector<Vertex>& graph){
     std::string fileName;
-    std::cout << "Please input the file name: ";
+    std::cout << "Please input the file name: \n";
     std::getline(std::cin, fileName);
     std::ifstream inputFile;
     inputFile.open(fileName, std::ios::in);

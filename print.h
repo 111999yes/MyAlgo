@@ -24,7 +24,7 @@ void printVector_in_Graph(const std::vector<T>& v) {
 
 void print_Vertex(Vertex vertex, int i) {
     std::cout << "Vertex {" << "\n";
-    std::cout << "OriIdx: " << i / 4 << ",dir: " << i % 4 << ",RealIdx: " << i << std::endl;
+    std::cout << "OriIdx: " << i / 4 << ",dir: " << i % 4 << ",RealIdx: " << i << ",score: " << vertex.score << std::endl;
     for(auto it = vertex.adjacentEdge.begin(); it != vertex.adjacentEdge.end(); ++it) {
         std::cout << (*it) << (((it+1) == vertex.adjacentEdge.end()) ? " end\n" : " ,\n");
     }

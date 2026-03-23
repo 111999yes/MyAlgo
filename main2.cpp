@@ -10,10 +10,11 @@ using namespace std;
 #include "print.h"
 
 int main(){
+
     int numberOfVertex = 0;
     vector<Vertex> graph;
 
-    cout << "Do you want to load a file?[Y/N]: ";
+    cout << "Do you want to load a file?[Y/N]: \n";
     string input;
     while(getline(cin, input)) {
         if(input == "Y" || input == "y"){
@@ -21,11 +22,11 @@ int main(){
             break;
         }
         else if(input == "N" || input == "n"){
-            cout << "Please enter the number of vertex: ";
+            cout << "Please enter the number of vertex: \n";
             if(!(getline(cin, input))) break;
             stringstream ss(input);
             if(!(ss >> numberOfVertex)){
-                cout << "Invalid input, please retry";
+                cout << "Invalid input, please retry\n";
                 continue;
             }
 
