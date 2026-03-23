@@ -58,8 +58,6 @@ int main(){
     }
 
     //printVector_in_Graph(graph);
-//================find a single route part================
-
 
     while(true){
 
