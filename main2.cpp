@@ -86,15 +86,6 @@ int main(){
             break;
         }
 
-
-        // queue<int> tmp = order;
-
-        // while(tmp.size()){
-        //     cout << tmp.front() << " ";
-        //     tmp.pop();
-        // }
-        // cout << "\n||||||||||||||||||||||\n\n";
-
         Execute(graph, startPoint, initDir, order);
         if(order.size() == 0) break;
     }

@@ -64,7 +64,7 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
     int currentStart = start;
     int currentDir = initDir;
 
-std::cout << "\n========== Auto Treasure Hunt Started ==========" << std::endl;
+    std::cout << "\n========== Auto Treasure Hunt Started ==========" << std::endl;
     std::cout << "Start Node: " << currentStart << " | Initial Facing: " << FacingToString(IntToFacing(currentDir)) << std::endl;
 
     while (true) {
@@ -80,7 +80,7 @@ std::cout << "\n========== Auto Treasure Hunt Started ==========" << std::endl;
         GoToTreasure(currentStart, curEndPoint, currentDir, graph, distance, lastPoint, allPath);
 
         missionCount++;
-        std::cout << "\n------------------------------------" << std::endl;
+        std::cout << "====================================" << std::endl;
         std::cout << "[Mission #" << missionCount << "] Heading to target node: " << currentStart << std::endl;
 
         if (!allPath.empty()) {
@@ -93,7 +93,7 @@ std::cout << "\n========== Auto Treasure Hunt Started ==========" << std::endl;
                 
                 // Note: You might want to adjust std::setw(5) to something slightly larger 
                 // like std::setw(6) or std::setw(7) if your FacingToString outputs longer English words like "NORTH"
-                std::cout << "  Step " << std::setw(2) << i << ": [Node " << std::setw(2) << nodeIdx << ", Facing " << std::setw(5) << FacingToString(face) << "]";
+                std::cout << "  Step " << std::setw(2) << i << ": [Node: " << std::left << std::setw(2) << nodeIdx << ", Facing: " << std::setw(5) << FacingToString(face) << "]";
                 
                 if (i < movements.size()) {
                     std::cout << " -> Command: ";
@@ -120,6 +120,6 @@ std::cout << "\n========== Auto Treasure Hunt Started ==========" << std::endl;
         }
         
         ClearScore(curEndPoint, graph);
-
-    std::cout << "====================================\n" << std::endl;
+        std::cout << "====================================\n" << std::endl;
+    }
 }
