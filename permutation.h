@@ -57,7 +57,7 @@ std::vector<std::vector<double>> CalTreasureDis(const std::vector<Vertex>& graph
     return distanceBetweenTreasure;
 }
 
-std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Facing initDir){
+std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Facing initDir, double totalCostLimit){
     std::vector<int> treasureOriIdx = FindAllTreasureOriIdx(graph, startPoint);
     std::vector<std::vector<double>> distanceBetweenTreasure = CalTreasureDis(graph, treasureOriIdx, startPoint, initDir);
     
@@ -89,8 +89,6 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
         }
     }
 
-    double limitCost = 100000.0;   //TODO: decide the limit cost
-
     int bestLastIdx = -1;
     int bestMask = -1;
     int maxScore = -1;
@@ -106,7 +104,7 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
         }
 
         for(int i = 0; i < numberOfTreasure; ++i){
-            if(mask & (1 << i) && dp[mask][i] <= limitCost){
+            if(mask & (1 << i) && dp[mask][i] <= totalCostLimit){
                 if(currentScore > maxScore){
                     maxScore = currentScore;
                     bestMask = mask;

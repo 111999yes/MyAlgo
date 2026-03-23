@@ -61,9 +61,9 @@ int main(){
 
     while(true){
 
-        cout << "Please enter \"startPoint\" , \"initial direction\"" << endl;
-        int startPoint, initDir;
-        if(!(cin >> startPoint >> initDir)){
+        cout << "Please enter \"startPoint\" , \"initial direction\" , \"total cost limit\"" << endl;
+        int startPoint, initDir, totalCostLimit;
+        if(!(cin >> startPoint >> initDir >> totalCostLimit)){
             cout << "Invalid input format!\n";
             exit(0);
         }
@@ -77,7 +77,7 @@ int main(){
             exit(0);
         }
 
-        std::queue<int> order = Permutate(graph, startPoint, IntToFacing(initDir));
+        std::queue<int> order = Permutate(graph, startPoint, IntToFacing(initDir), totalCostLimit);
 
         if (order.empty()) {
             std::cout << "地圖上已無剩餘寶藏點，程式終止。" << std::endl;
