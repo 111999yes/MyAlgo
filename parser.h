@@ -58,6 +58,41 @@ std::vector<Parameters> ParseEdgeInput(const std::string& input){
     return result;
 }
 
+std::vector<Parameters> ParseCsvLine(const std::string& input){
+    std::vector<Parameters> result;
+
+    std::stringstream ss(input);
+    std::string cell;
+
+    std::vector<std::string> cols(5);
+
+    while(std::getline(ss, cell, ',')){
+        cols.push_back(cell);
+    }
+    
+    int start = std::stoi(cols[0]) - 1;
+
+    for(int i = 1; i < 5; ++i){
+        if(cols[i] != ""){
+            int end = std::stoi(cols[i]);
+            
+            Parameters pa;
+            pa.start = start;
+            pa.end = end;
+            pa.weight = Constant::Straight_Cost;
+
+            switch(i - 1){
+                case 0: pa.direction = 0; break;
+                case 1: pa.direction = 2; break;
+                case 2: pa.direction = 3; break;
+                case 3: pa.direction = 1; break;
+            }
+            result.push_back(pa);
+        }
+    }
+    return result;
+}
+
 std::pair<int, int> ParseScoreInput(const std::string& input){
     std::pair<int, int> result;
     std::size_t idx = input.find(':');
