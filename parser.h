@@ -87,7 +87,6 @@ std::vector<Parameters> ParseCsvLine(const std::string& input){
                 case 2: pa.direction = 2; break;
                 case 3: pa.direction = 3; break;
             }
-            cout << pa.start << " " << pa.end << " " << pa.direction << std::endl;
             result.push_back(pa);
         }
     }

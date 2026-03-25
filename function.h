@@ -188,6 +188,10 @@ void SetTreasureScore(std::vector<Vertex>& graph){
     std::vector<int> treasurePointOriIdx = FindAllDeadEndOriIdx(graph);
     std::vector<std::pair<int, int>> relativePos = CalRelativePosition(graph);
     for(int treasureOriIdx : treasurePointOriIdx){
+
+        if(relativePos[treasureOriIdx].first == INF || relativePos[treasureOriIdx].second == INF) continue;
+        if(treasureOriIdx == 0) continue;
+
         int manhattanDis = abs(relativePos[treasureOriIdx].first) + abs(relativePos[treasureOriIdx].second);
         SetTreasurePointScore({treasureOriIdx, 10 * manhattanDis}, graph);
     }

@@ -70,7 +70,7 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
     while (true) {
 
         if (order.size() == 0){
-            std::cout << "\n[message] There is no remain treasure point on the map. Mission completed" << std::endl;
+            std::cout << "[message] There is no remain treasure point on the map. Mission completed\n" << std::endl;
             break;
         }
 
