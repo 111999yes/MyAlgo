@@ -36,7 +36,7 @@ void ReadFile(int& numberOfVertex, std::vector<Vertex>& graph){
     }
     while(std::getline(inputFile, inputLine)){
         std::pair<int, int> indexAndScore = ParseScoreInput(inputLine);
-        TreasureInput(indexAndScore, graph);
+        SetTreasurePointScore(indexAndScore, graph);
     }
 
     inputFile.close();

@@ -38,7 +38,7 @@ void ParametersInput(std::vector<Vertex>& graph, int start, int end, double weig
     graph[OPS_endRealIdx].AppendEdge(Edge(weight, OPS_startRealIdx));
 }
 
-void TreasureInput(const std::pair<int, int>& indexAndScore, std::vector<Vertex>& graph){
+void SetTreasurePointScore(const std::pair<int, int>& indexAndScore, std::vector<Vertex>& graph){
     for(int dir = 0; dir < 4; ++dir){
         graph[indexAndScore.first * 4 + dir].SetupScore(indexAndScore.second);
     }
@@ -184,6 +184,11 @@ std::vector<std::pair<int, int>> CalRelativePosition(const std::vector<Vertex>& 
     return relativePositionOfOriIdx;
 }
 
-std::vector<int> CalManhattanDistance(const std::vector<Vertex>& graph){
-
+void SetTreasureScore(std::vector<Vertex>& graph){
+    std::vector<int> treasurePointOriIdx = FindAllDeadEndOriIdx(graph);
+    std::vector<std::pair<int, int>> relativePos = CalRelativePosition(graph);
+    for(int treasureOriIdx : treasurePointOriIdx){
+        int manhattanDis = abs(relativePos[treasureOriIdx].first) + abs(relativePos[treasureOriIdx].second);
+        SetTreasurePointScore({treasureOriIdx, 10 * manhattanDis}, graph);
+    }
 }

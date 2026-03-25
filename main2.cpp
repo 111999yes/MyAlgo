@@ -49,7 +49,7 @@ int main(){
                 if(!getline(cin, input)) break;
                 if(isFinish(input)) break;
                 pair<int, int> indexAndScore = ParseScoreInput(input);
-                TreasureInput(indexAndScore, graph);
+                SetTreasurePointScore(indexAndScore, graph);
             }
             break;
         }
@@ -58,35 +58,42 @@ int main(){
         }
     }
 
-    //printVector_in_Graph(graph);
+    int tryTimes = 0;
+    SetTreasureScore(graph);
 
     while(true){
 
-        cout << "Please enter \"startPoint\" , \"initial direction\" , \"total cost limit\"" << endl;
-        int startPoint, initDir, totalCostLimit;
-        if(!(cin >> startPoint >> initDir >> totalCostLimit)){
-            cout << "Invalid input format!\n";
-            exit(0);
+        int startPoint = 0, initDir = 0, totalCostLimit = 10000;
+
+        if(tryTimes != 0){
+            cout << "Please enter \"startPoint\" , \"initial direction\" , \"total cost limit\"" << endl;
+            if(!(cin >> startPoint >> initDir >> totalCostLimit)){
+                cout << "Invalid input format!\n";
+                exit(0);
+            }
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            if(startPoint >= numberOfVertex || startPoint < 0){
+                cout << "Invalid start point index\n";
+                exit(0);
+            }
+            if(initDir < 0 || initDir > 3){
+                cout << "Invalid initial direction\n";
+                exit(0);
+            }
         }
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        if(startPoint >= numberOfVertex || startPoint < 0){
-            cout << "Invalid start point index\n";
-            exit(0);
-        }
-        if(initDir < 0 || initDir > 3){
-            cout << "Invalid initial direction\n";
-            exit(0);
-        }
+
 
         std::queue<int> order = Permutate(graph, startPoint, IntToFacing(initDir), totalCostLimit);
 
         if (order.empty()) {
-            std::cout << "地圖上已無剩餘寶藏點，程式終止。" << std::endl;
+            std::cout << "There is no remain treasure point on the map. Mission completed" << std::endl;
             break;
         }
 
         Execute(graph, startPoint, initDir, order);
         if(order.size() == 0) break;
+
+        ++tryTimes;
     }
 
     return 0;
