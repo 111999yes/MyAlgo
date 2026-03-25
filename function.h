@@ -57,29 +57,6 @@ void InitVertexIndexAndTurnCost(std::vector<Vertex>& graph, int numberOfVertex){
     }
 }
 
-
-//dir 表示車子在這個點上面朝向的方位
-//0:北 1:東 2:南 3:西
-/*
-
-            |      |
-            |      |
-            |      |
-            |      |
-            |      |
-            |  A0  |
--------------      -------------
-           A3      A1
--------------      -------------
-            |  A2  |
-            |      |
-            |      |
-            |      |
-            |      |
-            |      |
-
-*/
-
 void dijkstra(const std::vector<Vertex>& graph, std::vector<double>& distance, std::vector<std::vector<int>>& lastPoint, int startRealIdx){
     int totalVertex = graph.size();
     distance.assign(totalVertex, INF);
@@ -159,4 +136,8 @@ void ReverseRoute(std::vector<std::vector<int>>& allPath){
     for(auto& route : allPath){
         reverse(route.begin(), route.end());
     }
+}
+
+std::vector<int> CountManhattanDistance(const std::vector<Vertex>& graph){
+    
 }

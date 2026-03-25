@@ -8,6 +8,7 @@ using namespace std;
 #include "file.h"
 #include "algo.h"
 #include "print.h"
+#include "csvfile.h"
 
 int main(){
 
@@ -18,7 +19,7 @@ int main(){
     string input;
     while(getline(cin, input)) {
         if(input == "Y" || input == "y"){
-            ReadFile(numberOfVertex, graph);
+            ReadCsvFile(numberOfVertex, graph);
             break;
         }
         else if(input == "N" || input == "n"){

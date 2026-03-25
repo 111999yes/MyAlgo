@@ -64,7 +64,7 @@ std::vector<Parameters> ParseCsvLine(const std::string& input){
     std::stringstream ss(input);
     std::string cell;
 
-    std::vector<std::string> cols(5);
+    std::vector<std::string> cols;
 
     while(std::getline(ss, cell, ',')){
         cols.push_back(cell);
@@ -72,9 +72,9 @@ std::vector<Parameters> ParseCsvLine(const std::string& input){
     
     int start = std::stoi(cols[0]) - 1;
 
-    for(int i = 1; i < 5; ++i){
+    for(int i = 1; i < cols.size(); ++i){
         if(cols[i] != ""){
-            int end = std::stoi(cols[i]);
+            int end = std::stoi(cols[i]) - 1;
             
             Parameters pa;
             pa.start = start;
@@ -83,10 +83,11 @@ std::vector<Parameters> ParseCsvLine(const std::string& input){
 
             switch(i - 1){
                 case 0: pa.direction = 0; break;
-                case 1: pa.direction = 2; break;
-                case 2: pa.direction = 3; break;
-                case 3: pa.direction = 1; break;
+                case 1: pa.direction = 1; break;
+                case 2: pa.direction = 2; break;
+                case 3: pa.direction = 3; break;
             }
+            cout << pa.start << " " << pa.end << " " << pa.direction << std::endl;
             result.push_back(pa);
         }
     }
