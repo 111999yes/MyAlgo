@@ -72,7 +72,7 @@ std::vector<Parameters> ParseCsvLine(const std::string& input){
     
     int start = std::stoi(cols[0]) - 1;
 
-    for(int i = 1; i < cols.size(); ++i){
+    for(std::size_t i = 1; i < cols.size(); ++i){
         if(cols[i] != ""){
             int end = std::stoi(cols[i]) - 1;
             

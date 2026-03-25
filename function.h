@@ -138,6 +138,52 @@ void ReverseRoute(std::vector<std::vector<int>>& allPath){
     }
 }
 
-std::vector<int> CountManhattanDistance(const std::vector<Vertex>& graph){
+std::vector<int> FindAllDeadEndOriIdx(const std::vector<Vertex>& graph){
+    std::vector<int> deadEndOriIdx;
+    for(size_t i = 0; i < graph.size(); i += 4){
+        int externalEdge = 0;
+        int oriIdx = i / 4;
+        for(int dir = 0; dir < 4; ++dir){
+            size_t realIdx = i + dir;
+            for(const auto& edge : graph[realIdx].adjacentEdge){
+                if(edge.terminal / 4 != oriIdx) ++externalEdge;
+
+            }
+        }
+        if(externalEdge == 1) deadEndOriIdx.push_back(oriIdx);
+    }
+    return deadEndOriIdx;
+}
+
+std::vector<std::pair<int, int>> CalRelativePosition(const std::vector<Vertex>& graph){
+    std::size_t numberOfVertex = graph.size() / 4;
+    std::vector<std::pair<int, int>> relativePositionOfOriIdx(numberOfVertex, {INF, INF});
+    relativePositionOfOriIdx[0] = {0, 0};
+
+    int deltaX[4] = {0, 1, 0, -1};
+    int deltaY[4] = {-1, 0, 1, 0};
     
+    std::queue<int> qOfOriIdx;
+    qOfOriIdx.push(0);
+
+    while(!qOfOriIdx.empty()){
+        int curOriIdx = qOfOriIdx.front(); qOfOriIdx.pop();
+        int curRealIdx = curOriIdx * 4;
+        for(int dir = 0; dir < 4; ++dir){
+            int realIdx = curRealIdx + dir;
+            for(const Edge& edge : graph[realIdx].adjacentEdge){
+                int endOriIdx = edge.terminal / 4;
+                int endDir = edge.terminal % 4;
+                if(endOriIdx != curOriIdx && relativePositionOfOriIdx[endOriIdx].first == INF && relativePositionOfOriIdx[endOriIdx].second == INF){
+                    relativePositionOfOriIdx[endOriIdx] = {relativePositionOfOriIdx[curOriIdx].first + deltaX[endDir], relativePositionOfOriIdx[curOriIdx].second + deltaY[endDir]};
+                    qOfOriIdx.push(endOriIdx);
+                }
+            }
+        }
+    }
+    return relativePositionOfOriIdx;
+}
+
+std::vector<int> CalManhattanDistance(const std::vector<Vertex>& graph){
+
 }
