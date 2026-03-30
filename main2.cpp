@@ -58,7 +58,8 @@ int main(){
         }
     }
 
-    int tryTimes = 0;
+    //TODO: change tryTimes 0/1 to have initial startpoint input
+    int tryTimes = 1;
     SetTreasureScore(graph);
 
     while(true){
@@ -66,8 +67,8 @@ int main(){
         int startPoint = 0, initDir = 0, totalCostLimit = 10000;
 
         if(tryTimes != 0){
-            cout << "Please enter \"startPoint\" , \"initial direction\" , \"total cost limit\"" << endl;
-            if(!(cin >> startPoint >> initDir >> totalCostLimit)){
+            cout << "Please enter \"startPoint\" , \"total cost limit\"" << endl;
+            if(!(cin >> startPoint >> totalCostLimit)){
                 cout << "Invalid input format!\n";
                 exit(0);
             }
@@ -79,6 +80,15 @@ int main(){
             if(initDir < 0 || initDir > 3){
                 cout << "Invalid initial direction\n";
                 exit(0);
+            }
+        }
+
+        startPoint -= 1;
+
+        for(size_t dir = 0; dir < 4; ++dir){
+            if(graph[4 * startPoint + dir].adjacentEdge.size() > 3){
+                initDir = dir;
+                break;
             }
         }
 
