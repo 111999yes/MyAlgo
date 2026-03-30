@@ -72,7 +72,7 @@ std::vector<Parameters> ParseCsvLine(const std::string& input){
     
     int start = std::stoi(cols[0]) - 1;
 
-    for(std::size_t i = 1; i < cols.size(); ++i){
+    for(std::size_t i = 1; i < 5; ++i){
         if(cols[i] != ""){
             int end = std::stoi(cols[i]) - 1;
             
@@ -82,10 +82,11 @@ std::vector<Parameters> ParseCsvLine(const std::string& input){
             pa.weight = Constant::Straight_Cost;
 
             switch(i - 1){
+                //TODO: decide the direction
                 case 0: pa.direction = 0; break;
-                case 1: pa.direction = 1; break;
-                case 2: pa.direction = 2; break;
-                case 3: pa.direction = 3; break;
+                case 1: pa.direction = 2; break;
+                case 2: pa.direction = 3; break;
+                case 3: pa.direction = 1; break;
             }
             result.push_back(pa);
         }

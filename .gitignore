@@ -17,3 +17,6 @@ TODO.txt
 #environment
 .venv/
 __pycache__/
+
+#small maze file
+*.csv
