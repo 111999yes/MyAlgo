@@ -5,8 +5,8 @@ const int INF = 1e9;
 class Constant{
 public:
 
-    static constexpr double Left_Turn_Cost = 10.0;
-    static constexpr double Right_Turn_Cost = 10.0;
+    static constexpr double Left_Turn_Cost = 0.05;
+    static constexpr double Right_Turn_Cost = 0.05;
     static constexpr double Back_Turn_Cost = 19.0;
     static constexpr double Straight_Cost = 5.0;
 

@@ -68,12 +68,12 @@ int main(){
 
     int initDir = 0, endDir = 0;
 
-    for(size_t dir = 0; dir < 4; ++dir){
-        if(graph[4 * startNode + dir].adjacentEdge.size() > 3){
-            initDir = dir;
-            break;
-        }
-    }
+    // for(size_t dir = 0; dir < 4; ++dir){
+    //     if(graph[4 * startNode + dir].adjacentEdge.size() > 3){
+    //         initDir = dir;
+    //         break;
+    //     }
+    // }
 
     for(size_t dir = 0; dir < 4; ++dir){
         if(graph[4 * endNode + dir].adjacentEdge.size() > 3){
