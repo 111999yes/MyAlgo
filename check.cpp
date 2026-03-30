@@ -10,6 +10,8 @@ using namespace std;
 #include "print.h"
 #include "csvfile.h"
 
+void BFS(const std::vector<Vertex>& graph, std::vector<double>& distance, std::vector<std::vector<int>>& lastPoint, int startRealIdx);
+
 int main(){
 
     int numberOfVertex = 0;
@@ -87,7 +89,7 @@ int main(){
     int startRealIdx = 4 * startNode + initDir;
     int endRealIdx = 4 * endNode + endDir;
 
-    dijkstra(graph, distance, lastPoint, startRealIdx);
+    BFS(graph, distance, lastPoint, startRealIdx);
 
     vector<vector<int>> allPath;
     vector<int> tempPath;
@@ -135,4 +137,27 @@ int main(){
     }
 
     return 0;
+}
+
+void BFS(const std::vector<Vertex>& graph, std::vector<double>& distance, std::vector<std::vector<int>>& lastPoint, int startRealIdx){
+    int totalVertex = graph.size();
+    distance.assign(totalVertex, INF);
+    lastPoint.assign(totalVertex, std::vector<int>({}));
+
+    queue<int> q;
+
+    distance[startRealIdx] = 0;
+    q.push(startRealIdx);
+
+    while(!q.empty()){
+        int cur = q.front(); q.pop();
+        for(const auto& edge : graph[cur].adjacentEdge){
+            if(distance[edge.terminal] == INF){
+                distance[edge.terminal] = distance[cur] + 1;
+                lastPoint[edge.terminal].push_back(cur);
+                q.push(edge.terminal);
+            }
+        }
+    }
+
 }
