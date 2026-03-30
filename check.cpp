@@ -91,6 +91,8 @@ int main(){
 
     vector<vector<int>> allPath;
     vector<int> tempPath;
+    string commands;
+    bool lastisTurn = false;
     FindAllRoute(lastPoint, endRealIdx, startRealIdx, allPath, tempPath);
     ReverseRoute(allPath);
     if (distance[endRealIdx] == INF) {
@@ -121,17 +123,36 @@ int main(){
                 if (j < movements.size()) {
                     cout << " -> 指令: ";
                     switch (movements[j]) {
-                        case Movement::MOVE_FORWARD: cout << "前進 (Forward)"; break;
-                        case Movement::TURN_LEFT:    cout << "左轉 (Turn-Left)"; break;
-                        case Movement::TURN_RIGHT:   cout << "右轉 (Turn-Right)"; break;
-                        case Movement::TURN_BACK:    cout << "迴轉 (U-Turn)"; break;
-                        default:                     cout << "停止 (Stop)"; break;
+                        case Movement::MOVE_FORWARD: 
+                            cout << "前進 (Forward)"; 
+                            if(!lastisTurn) commands += 'f';
+                            lastisTurn = false;
+                            break;
+                        case Movement::TURN_LEFT:    
+                            cout << "左轉 (Turn-Left)"; 
+                            commands += 'l';
+                            lastisTurn = true;
+                            break;
+                        case Movement::TURN_RIGHT:   
+                            cout << "右轉 (Turn-Right)"; 
+                            commands += 'r';
+                            lastisTurn = true;
+                            break;
+                        case Movement::TURN_BACK:    
+                            cout << "迴轉 (U-Turn)"; 
+                            commands += 'b';
+                            lastisTurn = false;
+                            break;
+                        default:                     
+                        cout << "停止 (Stop)"; 
+                        break;
                     }
                 }
                 cout << endl;
             }
             cout << "------------------------------------" << endl;
         }
+        cout << "Commands: " << commands << endl;
     }
 
     return 0;
