@@ -65,7 +65,7 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
     int currentDir = initDir;
 
     std::cout << "\n========== Auto Treasure Hunt Started ==========" << std::endl;
-    std::cout << "Start Node: " << currentStart << " | Initial Facing: " << FacingToString(IntToFacing(currentDir)) << std::endl;
+    std::cout << "Start Node: " << currentStart + 1 << " | Initial Facing: " << FacingToString(IntToFacing(currentDir)) << std::endl;
 
     while (true) {
 
@@ -81,14 +81,14 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
 
         missionCount++;
         std::cout << "====================================" << std::endl;
-        std::cout << "[Mission #" << missionCount << "] Heading to target node: " << currentStart << std::endl;
+        std::cout << "[Mission #" << missionCount << "] Heading to target node: " << currentStart + 1 << std::endl;
 
         if (!allPath.empty()) {
             const std::vector<int>& path = allPath[0];
             std::vector<Movement> movements = DecideCarMovement(path);
             std::cout << "Detailed Movement Path (Location, Facing):" << std::endl;
             for (size_t i = 0; i < path.size(); ++i) {
-                int nodeIdx = path[i] / 4;
+                int nodeIdx = path[i] / 4 + 1;
                 Facing face = IntToFacing(path[i] % 4);
                 
                 std::cout << "  Step " << std::setw(2) << i << ": [Node: " << std::left << std::setw(2) << nodeIdx << ", Facing: " << std::setw(5) << FacingToString(face) << "]";
