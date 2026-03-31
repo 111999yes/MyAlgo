@@ -109,28 +109,35 @@ int main(){
             cout << "\n路徑方案 " << i + 1 << ":" << endl;
             const vector<int>& path = allPath[i];
             
-            // 呼叫 algo.h 中的 DecideCarMovement 轉換為機器人指令
             vector<Movement> movements = DecideCarMovement(path);
 
+            int stepCount = 0;
+            string testCommand;
+
             for (size_t j = 0; j < path.size(); ++j) {
+
+                Movement curMove = (j < movements.size()) ? movements[j] : Movement::STOP;
+
+                if((curMove == Movement::TURN_BACK || curMove == Movement::TURN_LEFT || curMove == Movement::TURN_RIGHT) && (j + 1) < path.size()) ++j;
+                
                 int nodeIdx = path[j] / 4 + 1; // 轉回 1-based 節點編號
                 Facing face = IntToFacing(path[j] % 4);
                 
-                cout << "  步驟 " << setw(2) << j << ": [節點: " << setw(2) << nodeIdx 
-                     << ", 朝向: " << left << setw(6) << FacingToString(face) << "]";
+                cout << "  步驟 " << setw(2) << ++stepCount << ": [節點: " << setw(2) << nodeIdx 
+                     << ", 朝向: " << left << setw(5) << FacingToString(face) << "]";
                 
-                // 輸出到達此節點後需要做的動作
                 if (j < movements.size()) {
                     cout << " -> 指令: ";
-                    switch (movements[j]) {
-                        case Movement::MOVE_FORWARD: cout << "前進 (Forward)"; break;
-                        case Movement::TURN_LEFT:    cout << "左轉 (Turn-Left)"; break;
-                        case Movement::TURN_RIGHT:   cout << "右轉 (Turn-Right)"; break;
-                        case Movement::TURN_BACK:    cout << "迴轉 (U-Turn)"; break;
-                        default:                     cout << "停止 (Stop)"; break;
+                    switch (curMove) {
+                        case Movement::MOVE_FORWARD: cout << "前進 (Forward)"; testCommand += "f"; break;
+                        case Movement::TURN_LEFT:    cout << "左轉 (Turn-Left)"; testCommand += "l"; break;
+                        case Movement::TURN_RIGHT:   cout << "右轉 (Turn-Right)"; testCommand += "r"; break;
+                        case Movement::TURN_BACK:    cout << "迴轉 (U-Turn)"; testCommand += "b"; break;
+                        default:                     cout << "停止 (Stop)"; testCommand += "s"; break;
                     }
                 }
                 cout << endl;
+                cout << "test command: " << testCommand << endl;
             }
             cout << "------------------------------------" << endl;
         }

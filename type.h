@@ -26,6 +26,7 @@ enum class Movement{
     TURN_LEFT,
     TURN_RIGHT,
     TURN_BACK,
+    STOP,
     UNDEFINED
 };
 
