@@ -98,11 +98,8 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
                 
                 int nodeIdx = path[i] / 4 + 1;
                 Facing face = IntToFacing(path[i] % 4);
-                if((curMove == Movement::TURN_BACK || curMove == Movement::TURN_LEFT || curMove == Movement::TURN_RIGHT) && (i + 1) < path.size()){
+                if((curMove == Movement::TURN_BACK || curMove == Movement::TURN_LEFT || curMove == Movement::TURN_RIGHT) && (i + 1) < path.size())
                     ++i;
-                    nodeIdx = path[i - 1] / 4 + 1;
-                    face = IntToFacing(path[i - 1] % 4);
-                }
                 
                 std::cout << "  Step " << std::setw(2) << ++stepCount << ": [Node: " << std::left << std::setw(2) << nodeIdx << ", Facing: " << std::setw(5) << FacingToString(face) << "]";
                 
