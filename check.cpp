@@ -111,19 +111,20 @@ int main(){
             
             vector<Movement> movements = DecideCarMovement(path);
 
-            int stepCount = 0;
+            int stepCount = 1;
             string testCommand;
 
             for (size_t j = 0; j < path.size(); ++j) {
 
                 Movement curMove = (j < movements.size()) ? movements[j] : Movement::STOP;
 
-                if((curMove == Movement::TURN_BACK || curMove == Movement::TURN_LEFT || curMove == Movement::TURN_RIGHT) && (j + 1) < path.size()) ++j;
-                
                 int nodeIdx = path[j] / 4 + 1; // 轉回 1-based 節點編號
                 Facing face = IntToFacing(path[j] % 4);
+
+                if((curMove == Movement::TURN_BACK || curMove == Movement::TURN_LEFT || curMove == Movement::TURN_RIGHT) && (j + 1) < path.size())
+                    ++j;
                 
-                cout << "  步驟 " << setw(2) << ++stepCount << ": [節點: " << setw(2) << nodeIdx 
+                cout << "  步驟 " << setw(2) << stepCount++ << ": [節點: " << setw(2) << nodeIdx 
                      << ", 朝向: " << left << setw(5) << FacingToString(face) << "]";
                 
                 if (j < movements.size()) {
