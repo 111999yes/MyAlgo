@@ -124,8 +124,8 @@ int main(){
                 if((curMove == Movement::TURN_BACK || curMove == Movement::TURN_LEFT || curMove == Movement::TURN_RIGHT) && (j + 1) < path.size())
                     ++j;
                 
-                cout << "  步驟 " << setw(2) << stepCount++ << ": [節點: " << setw(2) << nodeIdx 
-                     << ", 朝向: " << left << setw(5) << FacingToString(face) << "]";
+                cout << "  步驟 " << setw(2) << left << stepCount++ << ": [節點: " << setw(2) << nodeIdx 
+                     << ", 朝向: " << setw(5) << FacingToString(face) << "]";
                 
                 if (j < movements.size()) {
                     cout << " -> 指令: ";
