@@ -101,7 +101,7 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
                 if((curMove == Movement::TURN_BACK || curMove == Movement::TURN_LEFT || curMove == Movement::TURN_RIGHT) && (i + 1) < path.size())
                     ++i;
                 
-                std::cout << "  Step " << std::setw(2) << ++stepCount << ": [Node: " << std::left << std::setw(2) << nodeIdx << ", Facing: " << std::setw(5) << FacingToString(face) << "]";
+                std::cout << "  Step " << std::setw(2) << std::left << ++stepCount << ": [Node: " << std::setw(2) << nodeIdx << ", Facing: " << std::setw(5) << FacingToString(face) << "]";
                 
                 if (i < movements.size()){
                     std::cout << " -> Command: ";
