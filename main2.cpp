@@ -91,6 +91,7 @@ int main(){
                 break;
             }
         }
+        cout << initDir << endl;
 
 
         std::queue<int> order = Permutate(graph, startPoint, IntToFacing(initDir), totalCostLimit);
