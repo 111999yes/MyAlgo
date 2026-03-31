@@ -137,8 +137,8 @@ int main(){
                     }
                 }
                 cout << endl;
-                cout << "test command: " << testCommand << endl;
             }
+            cout << "test command: " << testCommand << endl;
             cout << "------------------------------------" << endl;
         }
     }
