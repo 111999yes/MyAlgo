@@ -92,7 +92,6 @@ int main(){
             }
         }
 
-
         std::queue<int> order = Permutate(graph, startPoint, IntToFacing(initDir), totalCostLimit);
 
         if (order.empty()) {
