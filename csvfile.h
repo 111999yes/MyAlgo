@@ -23,7 +23,7 @@ int CountFileLines(const std::string& fileName){
     return lines;
 }
 
-void ReadCsvFile(int& numberOfVertex, std::vector<Vertex>& graph, const std::string _fileName){
+void ReadCsvFile(int& numberOfVertex, std::vector<Vertex>& graph, const std::string& _fileName){
     std::string fileName = _fileName;
     std::cout << "Please input the file name: \n";
     std::getline(std::cin, fileName);
