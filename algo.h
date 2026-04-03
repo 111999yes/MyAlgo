@@ -105,13 +105,14 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
                 }
                 std::cout << std::endl;
             }
+            std::cout << "Submission complete." << std::endl;
         }
         std::string restartInput;
-        std::cout << "Do you want to restart [Y/N]: ";
+        std::cout << "Do you want to restart [Y/N]: \n";
         std::getline(std::cin, restartInput);
         if(restartInput == "Y" || restartInput == "y"){
             std::string reachEndInput;
-            std::cout << "Reach end [Y/N]: ";
+            std::cout << "Reach end [Y/N]: \n";
             std::getline(std::cin, reachEndInput);
             if(reachEndInput == "Y" || reachEndInput == "y") ClearScore(curEndPoint, graph);
             return;
