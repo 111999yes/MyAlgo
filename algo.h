@@ -115,6 +115,7 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
                 }
                 std::cout << std::endl;
             }
+            std::cout << "Submission complete." << std::endl;
         }
         std::string restartInput;
         std::cout << "Do you want to restart [Y/N]: ";
