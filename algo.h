@@ -129,6 +129,5 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
         }
         
         ClearScore(curEndPoint, graph);
-        std::cout << "====================================\n" << std::endl;
     }
 }

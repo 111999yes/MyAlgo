@@ -1,3 +1,4 @@
+#pragma once
 #include "edge.h"
 #include "function.h"
 #include "parser.h"
@@ -30,3 +31,5 @@ void print_Vertex(Vertex vertex, int i) {
     }
     std::cout << "}\n";
 }
+
+

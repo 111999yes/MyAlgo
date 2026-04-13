@@ -19,7 +19,10 @@ int main(){
     string input;
     while(getline(cin, input)) {
         if(input == "Y" || input == "y"){
-            ReadCsvFile(numberOfVertex, graph);
+            cout << "Please input the file name: \n";
+            string fileName;
+            getline(cin, fileName);
+            ReadCsvFile(numberOfVertex, graph, fileName);
             break;
         }
         else if(input == "N" || input == "n"){
@@ -58,9 +61,13 @@ int main(){
         }
     }
 
+    
     //TODO: change tryTimes 0/1 to have initial startpoint input
     int tryTimes = 1;
     SetTreasureScore(graph);
+    
+    printVector_in_Graph(graph);
+
 
     while(true){
 
