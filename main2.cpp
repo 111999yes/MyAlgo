@@ -62,42 +62,40 @@ int main(){
     }
 
     //TODO: change tryTimes 0/1 to have initial startpoint input
-    int tryTimes = 1;
+    // int tryTimes = 1;
     SetTreasureScore(graph);
 
     vector<pair<int, int>> totalPath;
 
-    while(true){
+    int startPoint = 0, initDir = 0, totalCostLimit = 10000;
 
-        int startPoint = 0, initDir = 0, totalCostLimit = 10000;
+    cout << "Please enter \"startPoint\" , \"total cost limit\"" << endl;
+    if(!(cin >> startPoint >> totalCostLimit)){
+        cout << "Invalid input format!\n";
+        exit(0);
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    if(startPoint >= numberOfVertex || startPoint < 0){
+        cout << "Invalid start point index\n";
+        exit(0);
+    }
+    if(initDir < 0 || initDir > 3){
+        cout << "Invalid initial direction\n";
+        exit(0);
+    }
 
-        if(tryTimes != 0){
-            cout << "Please enter \"startPoint\" , \"total cost limit\"" << endl;
-            if(!(cin >> startPoint >> totalCostLimit)){
-                cout << "Invalid input format!\n";
-                exit(0);
-            }
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            if(startPoint >= numberOfVertex || startPoint < 0){
-                cout << "Invalid start point index\n";
-                exit(0);
-            }
-            if(initDir < 0 || initDir > 3){
-                cout << "Invalid initial direction\n";
-                exit(0);
-            }
+    startPoint -= 1;
+
+    for(size_t dir = 0; dir < 4; ++dir){
+        if(graph[4 * startPoint + dir].adjacentEdge.size() > 3){
+            initDir = dir;
+            break;
         }
+    }
 
-        startPoint -= 1;
+    std::queue<int> order = Permutate(graph, startPoint, IntToFacing(initDir), totalCostLimit);
 
-        for(size_t dir = 0; dir < 4; ++dir){
-            if(graph[4 * startPoint + dir].adjacentEdge.size() > 3){
-                initDir = dir;
-                break;
-            }
-        }
-
-        std::queue<int> order = Permutate(graph, startPoint, IntToFacing(initDir), totalCostLimit);
+    while(!order.empty()){
 
         if (order.empty()) {
             std::cout << "There is no remain treasure point on the map. Mission completed" << std::endl;
@@ -105,8 +103,6 @@ int main(){
         }
 
         Execute(graph, startPoint, initDir, order, totalPath);
-        if(order.size() == 0) break;
-
     }
 
     return 0;
