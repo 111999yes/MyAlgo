@@ -61,13 +61,11 @@ int main(){
         }
     }
 
-    //TODO: change tryTimes 0/1 to have initial startpoint input
-    // int tryTimes = 1;
     SetTreasureScore(graph);
 
     vector<pair<int, int>> totalPath;
 
-    int startPoint = 0, initDir = 0, totalCostLimit = 10000;
+    int startPoint = 1, initDir = 0, totalCostLimit = 10000;
 
     cout << "Please enter \"startPoint\" , \"total cost limit\"" << endl;
     if(!(cin >> startPoint >> totalCostLimit)){
@@ -95,15 +93,7 @@ int main(){
 
     std::queue<int> order = Permutate(graph, startPoint, IntToFacing(initDir), totalCostLimit);
 
-    while(!order.empty()){
-
-        if (order.empty()) {
-            std::cout << "There is no remain treasure point on the map. Mission completed" << std::endl;
-            break;
-        }
-
-        Execute(graph, startPoint, initDir, order, totalPath);
-    }
+    GenTotalPath(graph, startPoint, initDir, order, totalPath);
 
     return 0;
 }

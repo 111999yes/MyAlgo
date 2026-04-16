@@ -35,7 +35,7 @@ void ClearScore(int endRealIdx, std::vector<Vertex>& graph){
     }
 }
 
-void GoToTreasure(int& start, int endPoint, int& direction, std::vector<Vertex>& graph, std::vector<double>& distance, std::vector<std::vector<int>>& lastPoint, std::vector<std::vector<int>>& allPath){
+void GoToTreasure(int& start, int endPoint, int& direction, const std::vector<Vertex>& graph, std::vector<double>& distance, std::vector<std::vector<int>>& lastPoint, std::vector<std::vector<int>>& allPath){
 
     int startRealIdx = GetVertexRealIdx(start, static_cast<Facing>(direction));
     std::fill(distance.begin(), distance.end(), INF);
@@ -120,5 +120,17 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
         
         ClearScore(curEndPoint, graph);
         std::cout << "====================================\n" << std::endl;
+    }
+}
+
+void GenTotalPath(std::vector<Vertex>& graph, int startPoint, int initDir, std::queue<int>& order, std::vector<std::pair<int, int>>& totalPath){
+    while(!order.empty()){
+
+        if (order.empty()) {
+            std::cout << "There is no remain treasure point on the map. Mission completed" << std::endl;
+            break;
+        }
+
+        Execute(graph, startPoint, initDir, order, totalPath);
     }
 }
