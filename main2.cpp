@@ -65,6 +65,8 @@ int main(){
     int tryTimes = 1;
     SetTreasureScore(graph);
 
+    vector<pair<int, int>> totalPath;
+
     while(true){
 
         int startPoint = 0, initDir = 0, totalCostLimit = 10000;
@@ -102,10 +104,9 @@ int main(){
             break;
         }
 
-        Execute(graph, startPoint, initDir, order);
+        Execute(graph, startPoint, initDir, order, totalPath);
         if(order.size() == 0) break;
 
-        ++tryTimes;
     }
 
     return 0;

@@ -55,7 +55,7 @@ void GoToTreasure(int& start, int endPoint, int& direction, std::vector<Vertex>&
     direction = endPoint % 4;
 }
 
-void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>& order){
+void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>& order, std::vector<std::pair<int, int>>& totalPath){
     std::vector<double> distance;
     std::vector<std::vector<int>> lastPoint;
     std::vector<std::vector<int>> allPath;
@@ -102,7 +102,7 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
                     ++i;
                 
                 std::cout << "  Step " << std::setw(2) << std::left << ++stepCount << ": [Node: " << std::setw(2) << nodeIdx << ", Facing: " << std::setw(5) << FacingToString(face) << "]";
-                
+                totalPath.push_back({nodeIdx, static_cast<int>(face)});
                 if (i < movements.size()){
                     std::cout << " -> Command: ";
                     switch (curMove) {
@@ -116,16 +116,6 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
                 std::cout << std::endl;
             }
             std::cout << "Submission complete." << std::endl;
-        }
-        std::string restartInput;
-        std::cout << "Do you want to restart [Y/N]: ";
-        std::getline(std::cin, restartInput);
-        if(restartInput == "Y" || restartInput == "y"){
-            std::string reachEndInput;
-            std::cout << "Reach end [Y/N]: ";
-            std::getline(std::cin, reachEndInput);
-            if(reachEndInput == "Y" || reachEndInput == "y") ClearScore(curEndPoint, graph);
-            return;
         }
         
         ClearScore(curEndPoint, graph);
