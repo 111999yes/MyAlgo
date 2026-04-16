@@ -55,7 +55,7 @@ void GoToTreasure(int& start, int endPoint, int& direction, const std::vector<Ve
     direction = endPoint % 4;
 }
 
-void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>& order, std::vector<std::pair<int, int>>& totalPath){
+void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>& order, std::vector<std::pair<int, int>>& totalPath, int& curStepIndex){
     std::vector<double> distance;
     std::vector<std::vector<int>> lastPoint;
     std::vector<std::vector<int>> allPath;
@@ -89,8 +89,6 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
             std::vector<Movement> movements = DecideCarMovement(path);
             std::cout << "Detailed Movement Path (Location, Facing):" << std::endl;
 
-            int stepCount = 0;
-
             for (size_t i = 0; i < path.size(); ++i) {
 
                 Movement curMove = (i < movements.size()) ? movements[i] : Movement::UNDEFINED;
@@ -101,7 +99,7 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
                 if((curMove == Movement::TURN_BACK || curMove == Movement::TURN_LEFT || curMove == Movement::TURN_RIGHT) && (i + 1) < path.size())
                     ++i;
                 
-                std::cout << "  Step " << std::setw(2) << std::left << ++stepCount << ": [Node: " << std::setw(2) << nodeIdx << ", Facing: " << std::setw(5) << FacingToString(face) << "]";
+                std::cout << "  Step " << std::setw(2) << std::left << ++curStepIndex << ": [Node: " << std::setw(2) << nodeIdx << ", Facing: " << std::setw(5) << FacingToString(face) << "]";
                 totalPath.push_back({nodeIdx, static_cast<int>(face)});
                 if (i < movements.size()){
                     std::cout << " -> Command: ";
@@ -124,6 +122,9 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
 }
 
 void GenTotalPath(std::vector<Vertex>& graph, int startPoint, int initDir, std::queue<int>& order, std::vector<std::pair<int, int>>& totalPath){
+    
+    int curStepIndex = 0;
+    
     while(!order.empty()){
 
         if (order.empty()) {
@@ -131,6 +132,10 @@ void GenTotalPath(std::vector<Vertex>& graph, int startPoint, int initDir, std::
             break;
         }
 
-        Execute(graph, startPoint, initDir, order, totalPath);
+        Execute(graph, startPoint, initDir, order, totalPath, curStepIndex);
     }
+}
+
+void ClearScoreBeforeIndex(int totalIndex, std::vector<Vertex>& graph, std::vector<std::pair<int, int>>& totalPath){
+    SetTreasureScore(graph);
 }

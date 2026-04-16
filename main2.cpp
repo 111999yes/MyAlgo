@@ -95,5 +95,22 @@ int main(){
 
     GenTotalPath(graph, startPoint, initDir, order, totalPath);
 
+    while(true){
+        cout << "Do you want to restart [Y/N]: \n";
+        string response;
+        getline(cin, response);
+        string userResponse = Upper(response);
+        if(userResponse == "YES" || userResponse == "Y"){
+            cout << "Please input the total index: \n";
+            int totalIndex;
+            cin >> totalIndex;
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            ClearScoreBeforeIndex(totalIndex, graph, totalPath);
+        }
+        else{
+            break;
+        }
+    }
+
     return 0;
 }
