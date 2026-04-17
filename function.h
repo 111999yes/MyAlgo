@@ -155,16 +155,16 @@ std::vector<int> FindAllDeadEndOriIdx(const std::vector<Vertex>& graph){
     return deadEndOriIdx;
 }
 
-std::vector<std::pair<int, int>> CalRelativePosition(const std::vector<Vertex>& graph){
+std::vector<std::pair<int, int>> CalRelativePosition(const std::vector<Vertex>& graph, int startPoint){
     std::size_t numberOfVertex = graph.size() / 4;
     std::vector<std::pair<int, int>> relativePositionOfOriIdx(numberOfVertex, {INF, INF});
-    relativePositionOfOriIdx[0] = {0, 0};
+    relativePositionOfOriIdx[startPoint] = {0, 0};
 
     int deltaX[4] = {0, 1, 0, -1};
     int deltaY[4] = {-1, 0, 1, 0};
     
     std::queue<int> qOfOriIdx;
-    qOfOriIdx.push(0);
+    qOfOriIdx.push(startPoint);
 
     while(!qOfOriIdx.empty()){
         int curOriIdx = qOfOriIdx.front(); qOfOriIdx.pop();
@@ -184,9 +184,9 @@ std::vector<std::pair<int, int>> CalRelativePosition(const std::vector<Vertex>& 
     return relativePositionOfOriIdx;
 }
 
-void SetTreasureScore(std::vector<Vertex>& graph){
+void SetTreasureScore(std::vector<Vertex>& graph, int startPoint){
     std::vector<int> treasurePointOriIdx = FindAllDeadEndOriIdx(graph);
-    std::vector<std::pair<int, int>> relativePos = CalRelativePosition(graph);
+    std::vector<std::pair<int, int>> relativePos = CalRelativePosition(graph, startPoint);
     for(int treasureOriIdx : treasurePointOriIdx){
 
         if(relativePos[treasureOriIdx].first == INF || relativePos[treasureOriIdx].second == INF) continue;

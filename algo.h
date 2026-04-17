@@ -100,7 +100,7 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
                     ++i;
                 
                 std::cout << "  Step " << std::setw(2) << std::left << ++curStepIndex << ": [Node: " << std::setw(2) << nodeIdx << ", Facing: " << std::setw(5) << FacingToString(face) << "]";
-                totalPath.push_back({nodeIdx, static_cast<int>(face)});
+                totalPath.push_back({nodeIdx - 1, static_cast<int>(face)});
                 if (i < movements.size()){
                     std::cout << " -> Command: ";
                     switch (curMove) {
@@ -124,6 +124,7 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
 void GenTotalPath(std::vector<Vertex>& graph, int startPoint, int initDir, std::queue<int>& order, std::vector<std::pair<int, int>>& totalPath){
     
     int curStepIndex = 0;
+    totalPath.clear();
     
     while(!order.empty()){
 
@@ -137,5 +138,10 @@ void GenTotalPath(std::vector<Vertex>& graph, int startPoint, int initDir, std::
 }
 
 void ClearScoreBeforeIndex(int totalIndex, std::vector<Vertex>& graph, std::vector<std::pair<int, int>>& totalPath){
-    SetTreasureScore(graph);
+    SetTreasureScore(graph, totalPath[totalIndex].first);
+
+    for(int i = 0; i < totalIndex; ++i){
+        int vertexRealIndex = totalPath[i].first * 4;
+        ClearScore(vertexRealIndex, graph);
+    }
 }

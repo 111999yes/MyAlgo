@@ -61,7 +61,7 @@ int main(){
         }
     }
 
-    SetTreasureScore(graph);
+    SetTreasureScore(graph, 0);
 
     vector<pair<int, int>> totalPath;
 
@@ -92,6 +92,7 @@ int main(){
     }
 
     std::queue<int> order = Permutate(graph, startPoint, IntToFacing(initDir), totalCostLimit);
+    cout << graph[0].score << endl;
 
     GenTotalPath(graph, startPoint, initDir, order, totalPath);
 
@@ -101,11 +102,20 @@ int main(){
         getline(cin, response);
         string userResponse = Upper(response);
         if(userResponse == "YES" || userResponse == "Y"){
-            cout << "Please input the total index: \n";
-            int totalIndex;
+            int totalIndex, remainCost;
+            cout << "Please enter the total index: (1-based)\n";
             cin >> totalIndex;
+            cout << "Please enter the remain cost: \n";
+            cin >> remainCost;
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            totalIndex -= 1;    //change total index back to 0-based
+            startPoint = totalPath[totalIndex].first;
+            initDir = totalPath[totalIndex].second;
             ClearScoreBeforeIndex(totalIndex, graph, totalPath);
+            cout << graph[0].score << endl;
+            order = Permutate(graph, startPoint, IntToFacing(initDir), remainCost);
+            cout << order.front() << " " << order.size() << endl;
+            GenTotalPath(graph, startPoint, initDir, order, totalPath);
         }
         else{
             break;
