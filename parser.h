@@ -79,7 +79,7 @@ std::vector<Parameters> ParseCsvLine(const std::string& input){
             Parameters pa;
             pa.start = start;
             pa.end = end;
-            pa.weight = Constant::Straight_Cost;
+            pa.weight = Constant::Edge_Walking_Cost;
 
             switch(i - 1){
                 //TODO: decide the direction
