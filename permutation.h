@@ -51,6 +51,7 @@ std::vector<std::vector<double>> CalTreasureDis(const std::vector<Vertex>& graph
                 int targetRealIdx = targetOriIdx * 4 + dir;
                 minDis = std::min(minDis, dBuffer[targetRealIdx]);
             }
+            if(i != 0) minDis -= Constant::Edge_Walking_Cost;
             distanceBetweenTreasure[i][j] = minDis;
         }
     }

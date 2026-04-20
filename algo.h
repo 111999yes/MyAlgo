@@ -89,7 +89,7 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
             std::vector<Movement> movements = DecideCarMovement(path);
             std::cout << "Detailed Movement Path (Location, Facing):" << std::endl;
 
-            for (size_t i = 0; i < path.size(); ++i) {
+            for (size_t i = 0; i < path.size() - 1; ++i) {
 
                 Movement curMove = (i < movements.size()) ? movements[i] : Movement::UNDEFINED;
 
@@ -140,6 +140,7 @@ void GenTotalPath(std::vector<Vertex>& graph, int startPoint, int initDir, std::
 void ClearScoreBeforeIndex(int totalIndex, std::vector<Vertex>& graph, std::vector<std::pair<int, int>>& totalPath){
     SetTreasureScore(graph, totalPath[totalIndex].first);
 
+    //will not clear the score of total index
     for(int i = 0; i < totalIndex; ++i){
         int vertexRealIndex = totalPath[i].first * 4;
         ClearScore(vertexRealIndex, graph);

@@ -18,7 +18,7 @@ int main(){
     cout << "Do you want to load a file?[Y/N]: \n";
     string input;
     while(getline(cin, input)) {
-        if(input == "Y" || input == "y"){
+        if(input.size() >= 0){
             cout << "Please input the file name: \n";
             string fileName;
             getline(cin, fileName);
@@ -112,9 +112,7 @@ int main(){
             startPoint = totalPath[totalIndex].first;
             initDir = totalPath[totalIndex].second;
             ClearScoreBeforeIndex(totalIndex, graph, totalPath);
-            cout << graph[0].score << endl;
             order = Permutate(graph, startPoint, IntToFacing(initDir), remainCost);
-            cout << order.front() << " " << order.size() << endl;
             GenTotalPath(graph, startPoint, initDir, order, totalPath);
         }
         else{
