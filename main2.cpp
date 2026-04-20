@@ -65,7 +65,7 @@ int main(){
 
     vector<pair<int, int>> totalPath;
 
-    int startPoint = 1, initDir = 0, totalCostLimit = 10000;
+    int startPoint = 1, initDir = 0, totalCostLimit = INF;
 
     cout << "Please enter \"startPoint\" , \"total cost limit\"" << endl;
     if(!(cin >> startPoint >> totalCostLimit)){
@@ -92,7 +92,6 @@ int main(){
     }
 
     std::queue<int> order = Permutate(graph, startPoint, IntToFacing(initDir), totalCostLimit);
-    cout << graph[0].score << endl;
 
     GenTotalPath(graph, startPoint, initDir, order, totalPath);
 

@@ -42,7 +42,7 @@ std::vector<std::vector<double>> CalTreasureDis(const std::vector<Vertex>& graph
         
         for(int j = 0; j < numOfTreasure; ++j){
             if(i == j){
-                distanceBetweenTreasure[i][j] =0;
+                distanceBetweenTreasure[i][j] = 0;
                 continue;
             }
             int targetOriIdx = treasureOriIdx[j];
@@ -63,6 +63,20 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
     std::vector<std::vector<double>> distanceBetweenTreasure = CalTreasureDis(graph, treasureOriIdx, startPoint, initDir);
     
     int numberOfTreasure = treasureOriIdx.size();
+    // for(int i = 0; i < numberOfTreasure; ++i){
+    //     if(i == 0){
+    //         std::cout << "i j:";
+    //         for(int j = 0; j < numberOfTreasure; ++j){
+    //             std::cout << std::setw(5) << treasureOriIdx[j] + 1 << " ";
+    //         }
+    //         std::cout << std::endl;
+    //     }
+    //     for(int j = 0; j < numberOfTreasure; ++j){
+    //         if(j == 0) std::cout << std::setw(2) << treasureOriIdx[i] + 1 << " : ";
+    //         std:cout << std::setw(5) << (distanceBetweenTreasure[i][j]) << " ";
+    //     }
+    //     std::cout << std::endl;
+    // }
     if(numberOfTreasure < 1) return std::queue<int>();
 
     int totalMask = 1 << numberOfTreasure;
@@ -81,7 +95,7 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
                     int nextMask = mask | (1 << next);
                     double newDis = dp[mask][i] + distanceBetweenTreasure[i][next];
                     
-                    if(newDis < dp[nextMask][next]){
+                    if(newDis < dp[nextMask][next] && std::abs(newDis - dp[nextMask][next]) > 1e-8){
                         dp[nextMask][next] = newDis;
                         parent[nextMask][next] = i;
                     }
@@ -112,9 +126,13 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
                     bestLastIdx = i;
                     minDisForMaxScore = dp[mask][i];
                 }
-                else if(currentScore == maxScore && dp[mask][i] < minDisForMaxScore){
+                else if(currentScore == maxScore && (minDisForMaxScore - dp[mask][i]) > 1e-8){
                     bestLastIdx = i;
                     minDisForMaxScore = dp[mask][i];
+                    bestMask = mask;
+                }
+                else if(currentScore == maxScore && std::abs(dp[mask][i] - minDisForMaxScore) < 1e-8 && bestLastIdx != -1 && graph[treasureOriIdx[i] * 4].score > graph[treasureOriIdx[bestLastIdx] * 4].score){
+                    bestLastIdx = i;
                     bestMask = mask;
                 }
             }
