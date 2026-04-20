@@ -51,7 +51,7 @@ std::vector<std::vector<double>> CalTreasureDis(const std::vector<Vertex>& graph
                 int targetRealIdx = targetOriIdx * 4 + dir;
                 minDis = std::min(minDis, dBuffer[targetRealIdx]);
             }
-            if(i != 0) minDis -= Constant::Edge_Walking_Cost;
+            if(i != 0) minDis = std::max(minDis - Constant::Edge_Walking_Cost, 0.0);
             distanceBetweenTreasure[i][j] = minDis;
         }
     }
@@ -77,7 +77,7 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
     //     }
     //     std::cout << std::endl;
     // }
-    if(numberOfTreasure < 1) return std::queue<int>();
+    if(numberOfTreasure <= 1) return std::queue<int>();
 
     int totalMask = 1 << numberOfTreasure;
 
@@ -95,7 +95,7 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
                     int nextMask = mask | (1 << next);
                     double newDis = dp[mask][i] + distanceBetweenTreasure[i][next];
                     
-                    if(newDis < dp[nextMask][next] && std::abs(newDis - dp[nextMask][next]) > 1e-8){
+                    if(newDis < dp[nextMask][next] && dp[nextMask][next] - newDis > 1e-8){
                         dp[nextMask][next] = newDis;
                         parent[nextMask][next] = i;
                     }
