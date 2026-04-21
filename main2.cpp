@@ -9,6 +9,7 @@ using namespace std;
 #include "algo.h"
 #include "print.h"
 #include "csvfile.h"
+#include "remain.h"
 
 int main(){
 

@@ -193,6 +193,6 @@ void SetTreasureScore(std::vector<Vertex>& graph, int startPoint){
         if(treasureOriIdx == 0) continue;
 
         int manhattanDis = abs(relativePos[treasureOriIdx].first) + abs(relativePos[treasureOriIdx].second);
-        SetTreasurePointScore({treasureOriIdx, 10 * manhattanDis}, graph);
+        SetTreasurePointScore({treasureOriIdx, 30 * manhattanDis}, graph);
     }
 }

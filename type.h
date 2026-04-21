@@ -11,7 +11,7 @@ public:
     static constexpr double Back_Turn_Cost = 800.0;
     static constexpr double Straight_Cost = 0.0;
 
-    static constexpr double Edge_Walking_Cost = 1500.0;
+    static constexpr double Edge_Walking_Cost = 1700.0;
 };
 
 enum class Facing{

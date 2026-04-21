@@ -139,6 +139,9 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
         }
     }
 
+    // std::cout << dp[bestMask][5] << "|||\n";
+    // std::cout << dp[bestMask][1] << "|||\n";
+
     std::vector<int> pathOrder;
     int curMask = bestMask;
 
