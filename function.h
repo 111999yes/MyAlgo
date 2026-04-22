@@ -187,7 +187,7 @@ std::vector<std::pair<int, int>> CalRelativePosition(const std::vector<Vertex>& 
 void SetTreasureScore(std::vector<Vertex>& graph, int startPoint){
     std::vector<int> treasurePointOriIdx = FindAllDeadEndOriIdx(graph);
     // for(int i = 0; i < treasurePointOriIdx.size(); ++i) std::cout << treasurePointOriIdx[i] << " ";
-    std::cout << std::endl;
+    // std::cout << std::endl;
     std::vector<std::pair<int, int>> relativePos = CalRelativePosition(graph, startPoint);
     for(int treasureOriIdx : treasurePointOriIdx){
 
