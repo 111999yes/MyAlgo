@@ -51,7 +51,7 @@ std::vector<std::vector<double>> CalTreasureDis(const std::vector<Vertex>& graph
                 int targetRealIdx = targetOriIdx * 4 + dir;
                 minDis = std::min(minDis, dBuffer[targetRealIdx]);
             }
-            if(i != 0) minDis = std::max(minDis - Constant::Edge_Walking_Cost, 0.0);
+            if(i != 0) minDis = std::max(minDis - (Constant::Edge_Walking_Cost * 0.5), 0.0);
             distanceBetweenTreasure[i][j] = minDis;
         }
     }
@@ -131,7 +131,7 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
                     minDisForMaxScore = dp[mask][i];
                     bestMask = mask;
                 }
-                else if(currentScore == maxScore && std::abs(dp[mask][i] - minDisForMaxScore) < 1e-8 && bestLastIdx != -1 && graph[treasureOriIdx[i] * 4].score > graph[treasureOriIdx[bestLastIdx] * 4].score){
+                else if(currentScore == maxScore && std::abs(dp[mask][i] - minDisForMaxScore) < 1e-8 && bestLastIdx != -1 && graph[treasureOriIdx[i] * 4].score < graph[treasureOriIdx[bestLastIdx] * 4].score){
                     bestLastIdx = i;
                     bestMask = mask;
                 }
@@ -141,6 +141,11 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
 
     // std::cout << dp[bestMask][5] << "|||\n";
     // std::cout << dp[bestMask][1] << "|||\n";
+    // std::cout << graph[48].score << "|||\n";
+    // std::cout << graph[0].score << "|||\n";
+    // std::cout << graph[1].score << "|||\n";
+    // std::cout << graph[2].score << "|||\n";
+    // std::cout << graph[3].score << "|||\n";
 
     std::vector<int> pathOrder;
     int curMask = bestMask;
