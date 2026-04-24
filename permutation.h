@@ -22,7 +22,7 @@ std::vector<std::vector<double>> CalTreasureDis(const std::vector<Vertex>& graph
     int numOfTreasure = treasureOriIdx.size();
     std::vector<std::vector<double>> distanceBetweenTreasure(numOfTreasure, std::vector<double>(numOfTreasure, INF));
     std::vector<double> dBuffer(graph.size());
-    
+
     for(int i = 0; i < numOfTreasure; ++i){
         int curTreasureRealIdx = treasureOriIdx[i] * 4;
         int startRealIdx = 0;
@@ -37,9 +37,9 @@ std::vector<std::vector<double>> CalTreasureDis(const std::vector<Vertex>& graph
                 }
             }
         }
-        
+
         dijkstra(graph, dBuffer, startRealIdx);
-        
+
         for(int j = 0; j < numOfTreasure; ++j){
             if(i == j){
                 distanceBetweenTreasure[i][j] = 0;
@@ -61,7 +61,7 @@ std::vector<std::vector<double>> CalTreasureDis(const std::vector<Vertex>& graph
 std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Facing initDir, double totalCostLimit){
     std::vector<int> treasureOriIdx = FindAllTreasureOriIdx(graph, startPoint);
     std::vector<std::vector<double>> distanceBetweenTreasure = CalTreasureDis(graph, treasureOriIdx, startPoint, initDir);
-    
+
     int numberOfTreasure = treasureOriIdx.size();
     // for(int i = 0; i < numberOfTreasure; ++i){
     //     if(i == 0){
@@ -94,7 +94,7 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
                 if(!(mask & (1 << next))){
                     int nextMask = mask | (1 << next);
                     double newDis = dp[mask][i] + distanceBetweenTreasure[i][next];
-                    
+
                     if(newDis < dp[nextMask][next] && dp[nextMask][next] - newDis > 1e-8){
                         dp[nextMask][next] = newDis;
                         parent[nextMask][next] = i;

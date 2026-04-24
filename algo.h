@@ -59,7 +59,7 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, int&endRealIdx,
     std::vector<double> distance;
     std::vector<std::vector<int>> lastPoint;
     std::vector<std::vector<int>> allPath;
-    
+
     int missionCount = 0;
     int currentStart = start;
     int currentDir = initDir;
@@ -94,12 +94,12 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, int&endRealIdx,
 
                 Movement curMove = (i < movements.size()) ? movements[i] : Movement::UNDEFINED;
 
-                
+
                 int nodeIdx = path[i] / 4 + 1;
                 Facing face = IntToFacing(path[i] % 4);
                 if((curMove == Movement::TURN_BACK || curMove == Movement::TURN_LEFT || curMove == Movement::TURN_RIGHT) && (i + 1) < path.size())
                     ++i;
-                
+
                 std::cout << "  Step " << std::setw(2) << std::left << ++curStepIndex << ": [Node: " << std::setw(2) << nodeIdx << ", Facing: " << std::setw(5) << FacingToString(face) << "]";
                 totalPath.push_back({nodeIdx - 1, static_cast<int>(face)});
                 if (i < movements.size()){
@@ -116,14 +116,14 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, int&endRealIdx,
             }
             std::cout << "Submission complete." << std::endl;
         }
-        
+
         ClearScore(curEndPoint, graph);
         std::cout << "====================================\n" << std::endl;
     }
 }
 
 void GenTotalPath(std::vector<Vertex>& graph, int startPoint, int initDir, int& endRealIdx,  std::queue<int>& order, std::vector<std::pair<int, int>>& totalPath){
-    
+
     int curStepIndex = 0;
     totalPath.clear();
     if (order.empty()) {
