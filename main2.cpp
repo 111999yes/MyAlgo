@@ -65,7 +65,7 @@ int main(){
 
     vector<pair<int, int>> totalPath;
 
-    int startPoint = 1, initDir = 0, totalCostLimit = INF;
+    int startPoint = 1, initDir = 0, totalCostLimit = INF, endRealIdx = -1;
 
     cout << "Please enter \"startPoint\" , \"total cost limit\"" << endl;
     if(!(cin >> startPoint >> totalCostLimit)){
@@ -95,7 +95,7 @@ int main(){
 
     std::queue<int> order = Permutate(graph, startPoint, IntToFacing(initDir), totalCostLimit);
 
-    GenTotalPath(graph, startPoint, initDir, order, totalPath);
+    GenTotalPath(graph, startPoint, initDir, endRealIdx, order, totalPath);
 
     while(true){
         cout << "Do you want to restart [Y/N]: \n";
@@ -114,12 +114,23 @@ int main(){
             initDir = totalPath[totalIndex].second;
             ClearScoreBeforeIndex(totalIndex, graph, totalPath);
             order = Permutate(graph, startPoint, IntToFacing(initDir), remainCost);
-            GenTotalPath(graph, startPoint, initDir, order, totalPath);
+            GenTotalPath(graph, startPoint, initDir, endRealIdx, order, totalPath);
         }
         else{
             break;
         }
     }
 
+    cout << endRealIdx << endl;
+    queue<int> remainIdx = PermutateRemainTreasure(graph, endRealIdx / 4, IntToFacing(endRealIdx % 4));
+    queue<int> remainIdx1 = remainIdx;
+    while(!remainIdx1.empty()){
+        cout << remainIdx1.front() + 1 << " ";
+        remainIdx1.pop();
+    }
+    cout << endl;
+    int newStartPoint = endRealIdx / 4;
+    int newInitDir = endRealIdx % 4;
+    GenTotalPath(graph, newStartPoint, newInitDir, endRealIdx, remainIdx, totalPath);
     return 0;
 }

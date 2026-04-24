@@ -139,13 +139,13 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
         }
     }
 
-    for(int p = 0; p < treasureOriIdx.size(); ++p){
-        std::cout << p << " " << dp[bestMask][p] << "\n";
-    }
-    std::cout << std::endl;
-    std::cout << dp[bestMask][bestLastIdx] << "|||\n";
-    std::cout << dp[bestMask][2] << "|||\n";
-    std::cout << bestLastIdx << "AA\n";
+    // for(int p = 0; p < treasureOriIdx.size(); ++p){
+    //     std::cout << p << " " << dp[bestMask][p] << "\n";
+    // }
+    // std::cout << std::endl;
+    // std::cout << dp[bestMask][bestLastIdx] << "|||\n";
+    // std::cout << dp[bestMask][2] << "|||\n";
+    // std::cout << bestLastIdx << "AA\n";
     // std::cout << graph[48].score << "|||\n";
     // std::cout << graph[0].score << "|||\n";
     // std::cout << graph[1].score << "|||\n";

@@ -55,7 +55,7 @@ void GoToTreasure(int& start, int endPoint, int& direction, const std::vector<Ve
     direction = endPoint % 4;
 }
 
-void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>& order, std::vector<std::pair<int, int>>& totalPath, int& curStepIndex){
+void Execute(std::vector<Vertex>& graph, int start, int initDir, int&endRealIdx, std::queue<int>& order, std::vector<std::pair<int, int>>& totalPath, int& curStepIndex){
     std::vector<double> distance;
     std::vector<std::vector<int>> lastPoint;
     std::vector<std::vector<int>> allPath;
@@ -75,6 +75,7 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
         }
 
         int curEndPoint = order.front();
+        endRealIdx = curEndPoint;
         order.pop();
 
         GoToTreasure(currentStart, curEndPoint, currentDir, graph, distance, lastPoint, allPath);
@@ -121,20 +122,15 @@ void Execute(std::vector<Vertex>& graph, int start, int initDir, std::queue<int>
     }
 }
 
-void GenTotalPath(std::vector<Vertex>& graph, int startPoint, int initDir, std::queue<int>& order, std::vector<std::pair<int, int>>& totalPath){
+void GenTotalPath(std::vector<Vertex>& graph, int startPoint, int initDir, int& endRealIdx,  std::queue<int>& order, std::vector<std::pair<int, int>>& totalPath){
     
     int curStepIndex = 0;
     totalPath.clear();
-    
-    while(!order.empty()){
-
-        if (order.empty()) {
-            std::cout << "There is no remain treasure point on the map. Mission completed" << std::endl;
-            break;
-        }
-
-        Execute(graph, startPoint, initDir, order, totalPath, curStepIndex);
+    if (order.empty()) {
+        std::cout << "There is no remain treasure point on the map. Mission completed" << std::endl;
+        return;
     }
+    Execute(graph, startPoint, initDir, endRealIdx, order, totalPath, curStepIndex);
 }
 
 void ClearScoreBeforeIndex(int totalIndex, std::vector<Vertex>& graph, std::vector<std::pair<int, int>>& totalPath){
