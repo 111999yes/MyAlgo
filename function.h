@@ -155,6 +155,15 @@ std::vector<int> FindAllDeadEndOriIdx(const std::vector<Vertex>& graph){
     return deadEndOriIdx;
 }
 
+std::vector<int> FindAllTreasureOriIdx(const std::vector<Vertex>& graph, int startPoint){
+    std::vector<int> treasureOriIdx;
+    treasureOriIdx.push_back(startPoint);
+    for(std::size_t i = 0; i < graph.size(); i += 4){
+        if(graph[i].score != 0 && (int)i / 4 != startPoint) treasureOriIdx.push_back(i / 4);
+    }
+    return treasureOriIdx;
+}
+
 std::vector<std::pair<int, int>> CalRelativePosition(const std::vector<Vertex>& graph, int startPoint){
     std::size_t numberOfVertex = graph.size() / 4;
     std::vector<std::pair<int, int>> relativePositionOfOriIdx(numberOfVertex, {INF, INF});
@@ -197,5 +206,25 @@ void SetTreasureScore(std::vector<Vertex>& graph, int startPoint){
         int manhattanDis = abs(relativePos[treasureOriIdx].first) + abs(relativePos[treasureOriIdx].second);
         SetTreasurePointScore({treasureOriIdx, 30 * manhattanDis}, graph);
         // cout << treasureOriIdx << " " << graph[treasureOriIdx * 4].score << "AAA\n";
+    }
+}
+
+void AvoidTwoTurn(std::vector<Vertex>& graph, int startPoint){
+    std::vector<int> treasureOriIdx = FindAllTreasureOriIdx(graph, startPoint);
+    int numberOfTreasure = treasureOriIdx.size();
+    for(int i = 1; i < numberOfTreasure; ++i){
+        int baseIdx = 4 * treasureOriIdx[i];
+        int deadDir = -1;
+        for(int dir = 0; dir < 4; ++dir){
+            if(graph[baseIdx + dir].adjacentEdge.size() == 4){
+                deadDir = (dir + 2) % 4;
+            }
+        }
+        int leftIdx = baseIdx + (deadDir + 3) % 4;
+        int rightIdx = baseIdx + (deadDir + 1) % 4;
+        for(auto& edge : graph[baseIdx + deadDir].adjacentEdge){
+            if(edge.terminal == leftIdx) edge.weight = INF;
+            if(edge.terminal == rightIdx) edge.weight = INF;
+        }
     }
 }

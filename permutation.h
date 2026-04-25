@@ -8,15 +8,6 @@
 #include "function.h"
 #include "parser.h"
 
-std::vector<int> FindAllTreasureOriIdx(const std::vector<Vertex>& graph, int startPoint){
-    std::vector<int> treasureOriIdx;
-    treasureOriIdx.push_back(startPoint);
-    for(std::size_t i = 0; i < graph.size(); i += 4){
-        if(graph[i].score != 0 && (int)i / 4 != startPoint) treasureOriIdx.push_back(i / 4);
-    }
-    return treasureOriIdx;
-}
-
 std::vector<std::vector<double>> CalTreasureDis(const std::vector<Vertex>& graph, const std::vector<int>& treasureOriIdx, int startPoint, Facing initDir){
 
     int numOfTreasure = treasureOriIdx.size();

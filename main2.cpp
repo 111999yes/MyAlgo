@@ -92,7 +92,7 @@ int main(){
             break;
         }
     }
-
+    AvoidTwoTurn(graph, startPoint);
     std::queue<int> order = Permutate(graph, startPoint, IntToFacing(initDir), totalCostLimit);
 
     GenTotalPath(graph, startPoint, initDir, endRealIdx, order, totalPath);
