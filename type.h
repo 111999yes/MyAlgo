@@ -3,16 +3,29 @@
 
 const int INF = 1e9;
 
+//240
 class Constant{
 public:
 
-    static constexpr double Left_Turn_Cost = 400.0;
-    static constexpr double Right_Turn_Cost = 400.0;
-    static constexpr double Back_Turn_Cost = 850.0;
+    static constexpr double Left_Turn_Cost = 370.0;
+    static constexpr double Right_Turn_Cost = 339.4;
+    static constexpr double Back_Turn_Cost = 841.0;
     static constexpr double Straight_Cost = 0.0;
 
-    static constexpr double Edge_Walking_Cost = 1700.0;
+    static constexpr double Edge_Walking_Cost = 1670.7;
 };
+
+// 200
+// class Constant{
+// public:
+
+//     static constexpr double Left_Turn_Cost = 387;
+//     static constexpr double Right_Turn_Cost = 394.0;
+//     static constexpr double Back_Turn_Cost = 833.9;
+//     static constexpr double Straight_Cost = 0.0;
+
+//     static constexpr double Edge_Walking_Cost = 1747.0;
+// };
 
 enum class Facing{
     NORTH = 0,

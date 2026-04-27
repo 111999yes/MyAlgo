@@ -121,14 +121,14 @@ int main(){
         }
     }
 
-    cout << endRealIdx << endl;
+    // cout << endRealIdx << endl;
     queue<int> remainIdx = PermutateRemainTreasure(graph, endRealIdx / 4, IntToFacing(endRealIdx % 4));
-    queue<int> remainIdx1 = remainIdx;
-    while(!remainIdx1.empty()){
-        cout << remainIdx1.front() + 1 << " ";
-        remainIdx1.pop();
-    }
-    cout << endl;
+    // queue<int> remainIdx1 = remainIdx;
+    // while(!remainIdx1.empty()){
+    //     cout << remainIdx1.front() + 1 << " ";
+    //     remainIdx1.pop();
+    // }
+    // cout << endl;
     int newStartPoint = endRealIdx / 4;
     int newInitDir = endRealIdx % 4;
     GenTotalPath(graph, newStartPoint, newInitDir, endRealIdx, remainIdx, totalPath);

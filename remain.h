@@ -13,20 +13,20 @@ std::queue<int> PermutateRemainTreasure(std::vector<Vertex>& graph, int startOri
     std::vector<std::vector<double>> disBetweenTreasurePoint = CalTreasureDis(graph, remainTreasureOriIdx, startOriIdx, initDir);
 
     int numberOfRemainTreasure = remainTreasureOriIdx.size();
-    for(int i = 0; i < numberOfRemainTreasure; ++i){
-        if(i == 0){
-            std::cout << "i j:";
-            for(int j = 0; j < numberOfRemainTreasure; ++j){
-                std::cout << std::setw(5) << remainTreasureOriIdx[j] + 1 << " ";
-            }
-            std::cout << std::endl;
-        }
-        for(int j = 0; j < numberOfRemainTreasure; ++j){
-            if(j == 0) std::cout << std::setw(2) << remainTreasureOriIdx[i] + 1 << " : ";
-            std::cout << std::setw(5) << (disBetweenTreasurePoint[i][j]) << " ";
-        }
-        std::cout << std::endl;
-    }
+    // for(int i = 0; i < numberOfRemainTreasure; ++i){
+    //     if(i == 0){
+    //         std::cout << "i j:";
+    //         for(int j = 0; j < numberOfRemainTreasure; ++j){
+    //             std::cout << std::setw(5) << remainTreasureOriIdx[j] + 1 << " ";
+    //         }
+    //         std::cout << std::endl;
+    //     }
+    //     for(int j = 0; j < numberOfRemainTreasure; ++j){
+    //         if(j == 0) std::cout << std::setw(2) << remainTreasureOriIdx[i] + 1 << " : ";
+    //         std::cout << std::setw(5) << (disBetweenTreasurePoint[i][j]) << " ";
+    //     }
+    //     std::cout << std::endl;
+    // }
     if(numberOfRemainTreasure <= 1) return std::queue<int>();
 
     std::queue<int> result;
