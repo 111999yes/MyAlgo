@@ -122,7 +122,7 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
                     minDisForMaxScore = dp[mask][i];
                     bestMask = mask;
                 }
-                else if(currentScore == maxScore && std::abs(dp[mask][i] - minDisForMaxScore) < 1e-8 && bestLastIdx != -1 && graph[treasureOriIdx[i] * 4].score < graph[treasureOriIdx[bestLastIdx] * 4].score){
+                else if(currentScore == maxScore && (std::max(dp[mask][i] - minDisForMaxScore, 0.0) < 50) && bestLastIdx != -1 && graph[treasureOriIdx[i] * 4].score < graph[treasureOriIdx[bestLastIdx] * 4].score){
                     bestLastIdx = i;
                     bestMask = mask;
                 }

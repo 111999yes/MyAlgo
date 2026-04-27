@@ -3,7 +3,7 @@
 
 const int INF = 1e9;
 
-//240
+// score: 1260, time: 63042.7, speed: 240
 class Constant{
 public:
 
@@ -12,10 +12,10 @@ public:
     static constexpr double Back_Turn_Cost = 841.0;
     static constexpr double Straight_Cost = 0.0;
 
-    static constexpr double Edge_Walking_Cost = 1670.7;
+    static constexpr double Edge_Walking_Cost = 1650.7;
 };
 
-// 200
+// score: 1230, time: 59780.4, speed: 200
 // class Constant{
 // public:
 
@@ -25,6 +25,18 @@ public:
 //     static constexpr double Straight_Cost = 0.0;
 
 //     static constexpr double Edge_Walking_Cost = 1747.0;
+// };
+
+// score: 1350, time: 62692.5, speed: 240
+// class Constant{
+// public:
+
+//     static constexpr double Left_Turn_Cost = 370.0;
+//     static constexpr double Right_Turn_Cost = 339.4;
+//     static constexpr double Back_Turn_Cost = 841.0;
+//     static constexpr double Straight_Cost = 0.0;
+
+//     static constexpr double Edge_Walking_Cost = 1557.1;
 // };
 
 enum class Facing{
