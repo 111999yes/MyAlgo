@@ -134,7 +134,7 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
     //     std::cout << p << " " << dp[bestMask][p] << "\n";
     // }
     // std::cout << std::endl;
-    std::cout << dp[bestMask][bestLastIdx] << "|||\n";
+    // std::cout << dp[bestMask][bestLastIdx] << "|||\n";
     // std::cout << dp[bestMask][2] << "|||\n";
     // std::cout << bestLastIdx << "AA\n";
     // std::cout << graph[48].score << "|||\n";
