@@ -5,6 +5,7 @@
 
 #test file
 test.cpp
+check.cpp
 *.txt
 
 #TODO file
