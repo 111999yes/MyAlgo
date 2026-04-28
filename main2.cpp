@@ -85,7 +85,6 @@ int main(){
     startPoint -= 1;
     SetTreasureScore(graph, startPoint);
 
-
     for(size_t dir = 0; dir < 4; ++dir){
         if(graph[4 * startPoint + dir].adjacentEdge.size() > 3){
             initDir = dir;
