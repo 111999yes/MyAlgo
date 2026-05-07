@@ -136,7 +136,6 @@ void GenTotalPath(std::vector<Vertex>& graph, int startPoint, int initDir, int& 
 void ClearScoreBeforeIndex(int totalIndex, std::vector<Vertex>& graph, std::vector<std::pair<int, int>>& totalPath){
     SetTreasureScore(graph, totalPath[totalIndex].first);
 
-    //will not clear the score of total index
     for(int i = 0; i < totalIndex; ++i){
         int vertexRealIndex = totalPath[i].first * 4;
         ClearScore(vertexRealIndex, graph);

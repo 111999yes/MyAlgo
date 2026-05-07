@@ -108,7 +108,7 @@ int main(){
             cout << "Please enter the remain cost: \n";
             cin >> remainCost;
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            totalIndex -= 1;    //change total index back to 0-based
+            totalIndex -= 1;
             startPoint = totalPath[totalIndex].first;
             initDir = totalPath[totalIndex].second;
             ClearScoreBeforeIndex(totalIndex, graph, totalPath);
@@ -120,14 +120,7 @@ int main(){
         }
     }
 
-    // cout << endRealIdx << endl;
     queue<int> remainIdx = PermutateRemainTreasure(graph, endRealIdx / 4, IntToFacing(endRealIdx % 4));
-    // queue<int> remainIdx1 = remainIdx;
-    // while(!remainIdx1.empty()){
-    //     cout << remainIdx1.front() + 1 << " ";
-    //     remainIdx1.pop();
-    // }
-    // cout << endl;
     int newStartPoint = endRealIdx / 4;
     int newInitDir = endRealIdx % 4;
     GenTotalPath(graph, newStartPoint, newInitDir, endRealIdx, remainIdx, totalPath);

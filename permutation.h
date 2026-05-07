@@ -54,20 +54,7 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
     std::vector<std::vector<double>> distanceBetweenTreasure = CalTreasureDis(graph, treasureOriIdx, startPoint, initDir);
 
     int numberOfTreasure = treasureOriIdx.size();
-    // for(int i = 0; i < numberOfTreasure; ++i){
-    //     if(i == 0){
-    //         std::cout << "i j:";
-    //         for(int j = 0; j < numberOfTreasure; ++j){
-    //             std::cout << std::setw(5) << treasureOriIdx[j] + 1 << " ";
-    //         }
-    //         std::cout << std::endl;
-    //     }
-    //     for(int j = 0; j < numberOfTreasure; ++j){
-    //         if(j == 0) std::cout << std::setw(2) << treasureOriIdx[i] + 1 << " : ";
-    //         std:cout << std::setw(5) << (distanceBetweenTreasure[i][j]) << " ";
-    //     }
-    //     std::cout << std::endl;
-    // }
+
     if(numberOfTreasure <= 1) return std::queue<int>();
 
     int totalMask = 1 << numberOfTreasure;
@@ -129,19 +116,6 @@ std::queue<int> Permutate(const std::vector<Vertex>& graph, int startPoint, Faci
             }
         }
     }
-
-    // for(int p = 0; p < treasureOriIdx.size(); ++p){
-    //     std::cout << p << " " << dp[bestMask][p] << "\n";
-    // }
-    // std::cout << std::endl;
-    // std::cout << dp[bestMask][bestLastIdx] << "|||\n";
-    // std::cout << dp[bestMask][2] << "|||\n";
-    // std::cout << bestLastIdx << "AA\n";
-    // std::cout << graph[48].score << "|||\n";
-    // std::cout << graph[0].score << "|||\n";
-    // std::cout << graph[1].score << "|||\n";
-    // std::cout << graph[2].score << "|||\n";
-    // std::cout << graph[3].score << "|||\n";
 
     std::vector<int> pathOrder;
     int curMask = bestMask;
